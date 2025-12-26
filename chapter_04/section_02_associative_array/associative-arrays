@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# check if declarative arrays are supported
+#if ! declare -A arr; then
+#	echo "uh oh, the current bash version does not support declarative arrays" >&2
+#	exit 1
+#fi
+#echo $?
+
+declare -A array
+array[foo]=1
+array[bar]=2
+array[baz]=3
+
+echo "${array[foo]}"
+echo "${array[bar]}"
+echo "${array[baz]}"
+
+# indexing with a bad value
+echo "${array[fake]}"
+
+# iterating over the values of the elements of an array
+echo "${array[*]}"
+echo "${array[@]}"
+
+# iterating over the keys of an associative array
+echo "${!array[*]}"
+echo "${!array[@]}"
+
+# retrieving the key-value elements of associative array 
+for key in "${!array[@]}"; do 
+	value="${array[$key]}"
+	echo "got $key=$value"
+done

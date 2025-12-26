@@ -1,0 +1,6 @@
+somestring
+a
+b
+c
+dave
+DAVE

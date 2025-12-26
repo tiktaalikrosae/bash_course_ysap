@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+
+#Ex6: another example of possible zero issues in bash scripting
+
+#a=06
+#echo "$a"
+#echo $(( a ))
+#
+#
+#b=07
+#echo "$b"
+#echo $(( b ))
+
+
+c=08
+echo "$c"
+echo $(( c ))
+echo "numbers with leading zero are treated as octals"
+echo "the command fails as 8 octal is 010"
+
+echo "octal 8 is 010, check bellow"
+d=010
+echo "$d"
+echo $(( d ))
+
+#Ex7: forcing base on a variable
+e=010
+echo "we are going to force bash to read 010 as base 10"
+echo "$e"
+echo $(( 10#$e ))

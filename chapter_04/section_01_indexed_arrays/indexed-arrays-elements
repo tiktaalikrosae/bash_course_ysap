@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+array=(foo bar baz)
+
+barray=(foo
+	bar
+	baz
+	'hi there friendo'
+)
+# explicit array declaration
+declare -a my_array=(foo bar baz)
+
+echo "loop over *"
+for item in "${array[*]}"; do
+	echo "elem item is: $item"
+done
+
+echo -e "\nloop over @"
+for item in "${array[@]}"; do
+	echo "item is: $item"
+done
+
+echo -e "\n why quotes are important, with *"
+for item in ${barray[*]}; do
+	echo "item is: $item"	
+done
+
+echo -e "\n why quotes are important, with @"
+for item in ${barray[*]}; do
+	echo "item is: $item"	
+done

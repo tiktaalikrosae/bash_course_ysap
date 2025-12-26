@@ -1,0 +1,40 @@
+### Commands which I found interesting
+
+Command:
+
+	help <command>
+		the "manpage" for shell builtin commands (alias, alloc, bg, bind, type etc)
+
+	compgen -b
+		this command will list all the bash builtin commands
+
+	tr 
+		translate command , very useful
+		Example: 
+			echo $PATH | tr : "\n" 
+				this comand will translate every ":" into a "newline" 
+	bash -n <script>
+		this is a syntax checker in bash
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 03
+--------------------------------------------------------------------------------------------------------------------
+
+	read -r
+		reads the user input un-modified 
+		this means raw input
+		backslash escaping is disabled
+
+	<the newline character>
+	echo hello | xxd
+		00000000: 6865 6c6c 6f0a                           hello.
+		0a - decimal 10, the newline character
+
+	./some_script > file.txt
+		this will output to file.txt
+	./some_script < file.txt
+		this will take as input file.txt
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 04
+--------------------------------------------------------------------------------------------------------------------

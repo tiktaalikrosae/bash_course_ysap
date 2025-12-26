@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+s=$1
+
+case "$s" in
+	dave)
+		echo hi dave
+		;;
+	buddy)
+		echo there he is
+		;;
+	guy)
+		echo oh oh here comes trouble
+		;;
+	*)
+		echo hello john doe
+		;;
+esac

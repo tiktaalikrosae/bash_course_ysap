@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+hello(){
+	local s=$1
+	echo "hello $s!"	
+}
+
+goodbye(){
+	local k=$1
+	echo "goodbye mister $1"
+}
+
+if (( $# == 0)); then
+	echo "You need to add parameters for running the script"
+	exit 1
+fi
+
+for name in "$@"; do
+	case "$name" in
+		d*) hello $name;;
+		e*) hello pi $name;;
+		*) goodbye mr $name;;
+	esac
+done

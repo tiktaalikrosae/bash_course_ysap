@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+echo -e "\nan overview of the available expressions can be found in the HELP page of LET"
+
+echo "Some simple math to begin"
+thing=$(( 2+2 ))
+echo "things is $thing"
+
+echo -e "\nmath using variables"
+a=2
+b=3
+echo $(( $a + $b ))
+
+echo -e "\nadding strings does not work"
+c=hello
+d=goodbye
+echo $(( $c + $d ))
+# if the arithmetic expression can not parse it, it ends up being treated as a zero
+
+echo -e "\ndifferent syntax for a sum of integers"
+e=4
+f=6
+(( g = e + f ))
+echo "g is $g"
+
+echo -e "\nincrement check"
+i=10
+((++i))
+echo "i is $i"
+
+echo -e "\nassignment operator check *= "
+k=2
+new_k=$(( k *= 2 ))
+echo "new_k is $new_k"
+
+echo -e "\nbitwise operator - shift left"
+l=2
+new_l=$(( l<<2 ))
+echo "2^1 shifted two times to the left is 2^3: $new_l"
+
+echo -e "\nbitwise operator - shift to the right"
+new_l=$(( new_l>>2 ))
+echo "2^3 shifted two times to the left is 2^1: $new_l"
+
+echo -e "\n we can do ternary operations"
+m=4
+n=6
+max=$(( m > n ? m : n ))
+# (( max = m > n ? m : n )) - alternative syntax, works and it is a bit more clean
+echo "max between m and n is: $max"

@@ -1,0 +1,82 @@
+
+
+
+
+# Chapter 03
+	## Section 03 - Conditionals
+		### check conditionals
+			#### if conditional syntax
+			#### while conditional syntax
+			#### until conditional sytax
+		### check conditionals_2
+			#### test arithmetic logic in condition
+			#### test file in condition
+		### check conditionals_3
+			#### true / false commands in conditionals 
+	## Section 04 - For loops
+		### check for-loops
+			#### for loop basic syntax
+			#### for loop with brace expansion 
+			#### for loop - c/c++ style
+	## Section 05 - Input / Output
+		### check readinput
+			#### read input line by line
+			#### read input even if it hits EOF
+
+# Chapter 04
+	## Section 00 - case statements
+		### check 00-case
+			#### basic case statement
+			#### engolfing foorloop 
+		### check 01-case
+			#### basic case statement
+		### check 01-simple
+			#### case statement match logic
+			#### match first and exit - default
+		### check 02-always-fallthrough
+			#### case statement with ;&
+			#### after the first match, will "match" everything following
+		### check 03-try-again
+			#### case statement with ;;&
+			#### after the first match, will search for next "match"
+	## Section 01 - indexed arrays
+		### check indexed-arrays
+			#### indexed arrays in bash
+		### check indexed-arrays-elements
+			#### elements of an array as a string
+			#### elements of the array iterated
+			#### why quoting the array var expansion is important
+			#### explicit array declaration
+		### check copy-array
+			#### syntax for copying an array into an array
+	## Section 02 - associative arrays 
+		### check associative-arrays
+			#### associative array declaration
+			#### indexing array
+			#### iterating over the array values
+			#### iterating over the array keys
+	## Section 03 - IFS 
+		### check ifs_copy-array
+			#### using IFS
+			#### using IFS in a subshell
+	## Section 04 - command substitusion
+		### check mini_program
+			#### command substitution (runs in a subshell)
+			#### direct function call (same shell / current scope)
+			#### alternative command substitution (with local scope modif)
+	## Section 05 - command substitusion
+		### check arithmetic-expression
+			#### arithmetic expansion
+			#### integer arithmetic using literals and variables
+			#### arithmetic command syntax
+			#### operators (pre-increment i++, compound assignment *=, bitwise shift << or >>)
+			#### ternary conditional operator (condition ? a : b)
+		### check arithmetic-gotchas
+			#### zero = failure , non-zero = success
+			#### modulo arithmetic in conditionals
+			#### set -e and arithmetic pitfalls
+		### check arithmetic-base
+			#### leading zeros, base issues 
+			#### invalid octal errors
+			#### explicit base forcing
+	## Section 06 - process substitution 

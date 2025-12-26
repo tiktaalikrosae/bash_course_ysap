@@ -1,0 +1,209 @@
+---------------------
+# chapter 1
+---------------------
+
+
+	# Section 3
+
+	For bash "buildin" commands, we need to use help not man
+		$ help type
+
+	Type command will show us what type of command the shell will execute
+		$ type -y ls
+		ls is alliased to 'ls --color=auto'
+		ls is /bin/ls 
+
+	Which command will only show you the external command
+	Will show the path of the executable that will run
+		$ which ls
+		/bin/ls
+
+---------------------
+# chapter 2
+---------------------
+
+	<Important>
+		Double quote your expansion
+		Why? Because it will retain your original data in its original format
+
+		foo='hello    world'
+		echo $foo
+		hello world
+		echo "$foo"
+		hello    world
+
+
+	<Important> 
+		Storing a command in a variable
+		Why? You want that calling a command in a script , create a call button
+			,create a switch for the command
+
+		<Syntax>
+		foo_var=`uname -a`
+			# `` - the backticks or the gravemarks
+		echo "$foo_var"
+		OR
+		foo_var=$(<COMMAND>)
+			# stay away from the gravemarks
+		
+			
+	<Interesting>	
+		You can run help on '[['
+		help '[['
+
+	<Interesting>
+		$@ will expand to all the arguments given to a script
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 3
+--------------------------------------------------------------------------------------------------------------------
+	<Interesting>	 
+		true is a command , it is builtin your shell
+		$ true
+		$ $? 
+			# it returns zero
+		false is also a shell builtin command
+		$ false 
+		$ $?
+			# returns non-zero
+
+	<Syntax>
+		(( <arithmetic expressions in bash> ))
+		OR
+		((<math syntax>))
+		
+		there is no need for $var, for the variable expansion inside (( ))
+		
+	<Interesting>
+		<read> will only read the first line
+		it will read line by line
+		check script readinput
+		$ cat /usr/share/dict/words | ./readinput
+			# it will only print the first line of the words file
+
+	<Interesting>
+		<:> command is a null command
+		$ help :
+			 No effect; the command does nothing.  A zero exit code is returned.
+
+	<Fact>
+		processing files with read -r , or reading line by line
+		is significantly slower than using a builtin function like cat
+		to read the file
+
+	<Syntax>
+		(( )) - math expression , check c-style for loops
+
+		$# - the number of given arguments
+
+		$@ - the array of arguments
+
+	<Fact>
+		when not inside a function you CAN NOT use return
+		you can use exit instead
+
+	<Interesting>
+		variables inside functions
+		
+		function {
+			variable=$1
+		}
+			- in the above example the variable "variable" , exists after the function returns
+			and it may overwrite a var used elsewhere
+		
+		function {
+			local variable=$1
+		{
+			- using "local" we make sure "variable" only exists inside the function 
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 4
+--------------------------------------------------------------------------------------------------------------------
+## section 00 case statements
+## section 01 indexed arrays
+## section 02 associative arrays
+## section 03 ifs variable
+## section 04 command substitution 
+## section 05 arithmetic expression
+--------------------------------------------------------------------------------------------------------------------
+
+	<Syntax>
+		The syntax $array is equivalent to ${array}
+		${array} to be preffered as you can easier remember elements referencing
+			${array[0]}
+			${array[1]}
+			${array[2]}
+			...
+	<Syntax>
+		{array[*]}
+			when in a loop the above will create a string with all the array elements
+			in one element (the string)
+		{array[@]}
+			when in a loop the above will print the individual elements of the array
+	<Interesting>
+		declare -a array=(...)
+			when you write array=(...) bash will know automatically it is an array
+			with the above builtin declare, you 
+		also valid declare and initialise later
+		declare -a array
+		...
+		array=(foo bar baz)
+
+	<Syntax>
+		# array declaration
+		declare -p some_array
+		this command will display the attributes and values of each name
+		Example:
+		declare -a array='([0]="foo" [1]="bar" [2]="baz")'
+
+		# array length
+		echo "{#array[@]}"
+
+		# length of an array element
+		echo "{#array[*]}"
+	<Syntax>
+		# associative array declaration
+		declare -A array
+		array[foo]=val
+
+		#iteratinng over the values
+		"${array[@]}"	
+			iterating over the individual elements
+		"${array[*]}"	
+			iterating over the "stringed" elements
+		
+		# iterating over the keys
+		"${!array[@]}"
+			
+		# iterating over the values	
+		"${!array[$key]}"
+
+	<Important>
+		${array[*]}
+			this , as we know, will stringify the array
+			it will create a string with the elements of the array
+			!!! the concat will be made with THE FIRST CHAR of IFS
+		Example: 
+			array=(foo bar baz)
+			IFS=hello (first char is "h")
+			then
+			${array[*]}=foohbarhbazh
+
+	<Important>
+		If an arithmetic expression can not parse the variables, they will be treated as "zeros"
+		Example: 
+			a=somestring
+			b=some_other_string
+			$(( $a + $b )) - will evaluate to (0+0)	
+
+	<Important>
+		Explicit base specification
+		You can tell bash how to interpret the digits of a variable
+		$(( 10#$a ))
+			this is going to force bash to treat a as a base 10 variable
+		Examples:
+			$(( 2#1011 ))      # binary → 11
+			$(( 8#17 ))        # octal → 15
+			$(( 16#ff ))       # hex → 255
+			$(( 36#z ))        # → 35
+
