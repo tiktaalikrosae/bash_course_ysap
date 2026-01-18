@@ -23,6 +23,19 @@
 			#### read input line by line
 			#### read input even if it hits EOF
 
+--------------------------------------------------------------------------------------------------------------------
+# chapter 4
+--------------------------------------------------------------------------------------------------------------------
+## section 00 case statements
+## section 01 indexed arrays
+## section 02 associative arrays
+## section 03 ifs variable
+## section 04 command substitution 
+## section 05 arithmetic expression
+## Section 06 - process substitution 
+## Section 07 - chapter recap
+--------------------------------------------------------------------------------------------------------------------
+
 # Chapter 04
 	## Section 00 - case statements
 		### check 00-case
@@ -80,3 +93,50 @@
 			#### invalid octal errors
 			#### explicit base forcing
 	## Section 06 - process substitution 
+		### check process-substitution_not_recommend
+			#### command substitution and word spliting
+			#### quoted vs unquoted variable expansion
+		### check process-substitution_here_string
+			#### while read -r for line-safe loops
+			#### here string input (<<<)
+			#### whitespace safe iteration
+		### check process-substitution
+			#### piping output into a process
+			#### process substitution syntax (< <(...))
+	## Section 07 - chapter recap
+		### check 00-cmds-and-math
+			#### simple command substitution
+			#### simple arithmetic expansion
+		#### check 02-recap-chapter-4
+			#### positional params and $@
+			#### arrays
+				##### ${#array[@]} - number of elements in array
+				##### ${array[*]} - join elements into single string using IFS
+			#### associative arrays
+				##### ${#array[@]} - number of keys in array
+			#### functions
+				##### local variables
+			#### command execution
+				##### "${item}" - executing command storred in a variable 
+			#### using shift command to remove first positional param
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 5
+--------------------------------------------------------------------------------------------------------------------
+## section 00 CUT and TR 
+## section 01 SED, AWK, & GREP
+--------------------------------------------------------------------------------------------------------------------
+	
+	## section 00 CUT and TR 
+		#### check the index page 
+		#### check the MAN pages
+		#### basic use cases
+			##### use CUT to select FIELDS or COLUMNS
+				###### CUT is delimiter-based
+				###### TR is character-based
+			##### use TR to transform or delete characters
+
+
+	## section 01 SED, AWK, & GREP
+		

@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+process-indexed() {
+	local arguments=("$@")
+	echo "found: ${#arguments[@]} arguments"
+
+	local IFS=,
+	echo "${arguments[*]}"
+}
+
+process-associative() {
+	local arguments=("$@")
+	echo "found: ${#arguments[@]} total arguments"
+
+	declare -A unique
+	local item
+	for item in "${arguments[@]}"; do
+		unique[$item]=1
+	done
+
+	echo "found: ${#unique[@]} unique arguments"
+}
+
+process-commands() {
+	local arguments=("$@")
+	echo "found: ${#arguments[@]} total arguments"
+
+	local item
+	for item; do
+		echo "running command: $item"
+		"$item" # !this syntaxshould not be used, you can allow potential riscky commands execution
+	done
+}
+
+cmd=$1
+#echo "script called with arguments: $*"
+shift
+#echo "script shifted to arguments: $*"
+#the shift is used here that we can run a case statement over the arguments given to the script
+# before shift <commands> <param1 param2...>
+# after sfift <param1 param2...>
+
+case "$cmd" in 
+	indexed)
+		process-indexed "$@"
+		;;
+	associative)
+		process-associative "$@"
+		;;
+	commands)
+		process-commands "$@"
+		;;
+	*)
+		echo "unknown cmd: $cmd" >&2
+		exit 1
+		;;
+esac

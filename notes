@@ -125,6 +125,8 @@
 ## section 03 ifs variable
 ## section 04 command substitution 
 ## section 05 arithmetic expression
+## Section 06 - process substitution 
+## Section 07 - chapter recap
 --------------------------------------------------------------------------------------------------------------------
 
 	<Syntax>
@@ -156,10 +158,10 @@
 		Example:
 		declare -a array='([0]="foo" [1]="bar" [2]="baz")'
 
-		# array length
+		# array length, the number of elements of an array sequenced
 		echo "{#array[@]}"
 
-		# length of an array element
+		# array length, the number of elements of an array stringified
 		echo "{#array[*]}"
 	<Syntax>
 		# associative array declaration
@@ -207,3 +209,17 @@
 			$(( 16#ff ))       # hex → 255
 			$(( 36#z ))        # → 35
 
+--------------------------------------------------------------------------------------------------------------------
+# chapter 5
+--------------------------------------------------------------------------------------------------------------------
+## section 00 CUT and TR 
+## section 01 SED, AWK, & GREP
+--------------------------------------------------------------------------------------------------------------------
+
+	<Important>
+		You should not modify /etc/passwd content manually, there are tools which can be used
+
+		chsh
+			change shell
+		usermod
+			modify a users account	

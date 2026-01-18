@@ -19,12 +19,23 @@ for item in "${array[@]}"; do
 	echo "item is: $item"
 done
 
+echo -e "\nlet us see the difference between * and @ for array number of elements"
+
+echo -e "\narray number of elements with * and quotes"
+for item in "${barray[*]}"; do
+	echo "item is: $item"	
+done
+
+echo -e "\narray number of elements with @ and quotes"
+for item in "${barray[@]}"; do
+	echo "item is: $item"	
+done
 echo -e "\n why quotes are important, with *"
 for item in ${barray[*]}; do
 	echo "item is: $item"	
 done
 
 echo -e "\n why quotes are important, with @"
-for item in ${barray[*]}; do
+for item in ${barray[@]}; do
 	echo "item is: $item"	
 done
