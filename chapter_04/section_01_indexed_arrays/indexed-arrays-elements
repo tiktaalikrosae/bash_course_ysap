@@ -1,41 +1,41 @@
 #!/usr/bin/env bash
-array=(foo bar baz)
+A-array=(foo bar baz)
 
-barray=(foo
+B-array=(foo
 	bar
 	baz
 	'hi there friendo'
 )
-# explicit array declaration
-declare -a my_array=(foo bar baz)
+# explicit A-array declaration
+declare -a my_A-array=(foo bar baz)
 
 echo "loop over *"
-for item in "${array[*]}"; do
+for item in "${A-array[*]}"; do
 	echo "elem item is: $item"
 done
 
 echo -e "\nloop over @"
-for item in "${array[@]}"; do
+for item in "${A-array[@]}"; do
 	echo "item is: $item"
 done
 
-echo -e "\nlet us see the difference between * and @ for array number of elements"
+echo -e "\nlet us see the difference between * and @ for B-array number of elements"
 
-echo -e "\narray number of elements with * and quotes"
-for item in "${barray[*]}"; do
+echo -e "\nB-array number of elements with * and quotes"
+for item in "${bB-array[*]}"; do
 	echo "item is: $item"	
 done
 
-echo -e "\narray number of elements with @ and quotes"
-for item in "${barray[@]}"; do
+echo -e "\nB-array number of elements with @ and quotes"
+for item in "${bB-array[@]}"; do
 	echo "item is: $item"	
 done
 echo -e "\n why quotes are important, with *"
-for item in ${barray[*]}; do
+for item in ${bB-array[*]}; do
 	echo "item is: $item"	
 done
 
 echo -e "\n why quotes are important, with @"
-for item in ${barray[@]}; do
+for item in ${bB-array[@]}; do
 	echo "item is: $item"	
 done

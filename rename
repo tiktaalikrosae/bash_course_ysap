@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+mapfile -d '' files < <(find . -type f -name 'say*' -print0)
+array_size=${#files[@]}
+
+echo "the array size is : $array_size"
+
+for f in "${files[@]}"; do
+	dir=${f%/*}
+	base=${f##*/}
+
+	mv -- "$f" "$dir/00_$base"
+done       
+
+

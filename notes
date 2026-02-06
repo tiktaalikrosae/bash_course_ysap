@@ -214,6 +214,7 @@
 --------------------------------------------------------------------------------------------------------------------
 ## section 00 CUT and TR 
 ## section 01 SED, AWK, & GREP
+## section 02 FIND 
 --------------------------------------------------------------------------------------------------------------------
 
 	<Important>
@@ -223,3 +224,413 @@
 			change shell
 		usermod
 			modify a users account	
+
+	<Syntax sed>
+		sed is not bound to using "/" as delimiter, you can use other symbols
+			Example:
+				$ cat /etc/passwd | cut -d : -f 1,7 | grep ubuntu
+				ubuntu:/bin/bash
+
+				$ cat /etc/passwd | cut -d : -f 1,7 | grep ubuntu | sed -e 's/u../buddy/' -e 's#bash#fish#'
+				buddyntu:/bin/fish	
+
+	<Usage sed>
+		you can use sed to print to stdout a range of lines from a file
+			Example: 
+				cat file.txt | sed -n 'n,mp'
+					this will print the lines in the range (n,m) from the file.txt file	
+
+	<Syntax awk>
+		awk is pattern scanning and processing language
+			Example:
+				$ cat /etc/passwd | awk '{ print $0 }'
+					this will print the full lines of the input "/etc/passwd" file
+				$ cat /etc/passwd | awk '{ print $0 }'
+					this will print the first field
+
+		<Important>
+			awk uses "space" as field separator
+			you can specify a different separator using the "-F" flag
+				Example: 
+					$ cat /etc/passwd | awk -F: '{ print $0 }'
+						this will use ":" as field separator
+					$ cat /etc/passwd | awk -F: '{ print $1 $7}'
+						the same separator, it will print the fields 1 and 7
+					$ cat /etc/passwd | awk -F: '{ print $1, $7}'
+						the output will be "space" separated
+		<Examples>
+			$ cat /etc/passwd | awk -F: '$1 == "ubuntu" {print $1, $7}'
+				"field no n of the current line - conditional
+				if the first field matches the conditional, awk will print the fields 1 & 7
+			$ < /etc/passwd awk -F: '$1 == "ubuntu" {print $1, $7}'
+				same as previous just reading in from the file as stdin
+
+			$ awk -F: '{ printf("%s is using %s as shell\n", $1 ,$7) }' /etc/passwd
+				there is a printf notation built into awk
+	<Usage sort && uniq && wc>
+		<Example>
+			$ </etc/passwd awk -F: '{ print $1 }' | sort |uniq -c
+			1 _apt
+      			1 backup
+      			1 bin
+      			1 daemon 
+			...
+			it will sort the elements and print the number of occurences
+
+			$ man ls | grep file | wc -l
+				counts the number of lines
+			$ man ls | grep file | wc -w
+				counts the number of words
+			$ man ls | grep file | wc -c
+				counts the number of characters (bytes)
+			$ man ls | grep file | wc 
+			70     738    5153
+				all of the above
+
+	<Usage find && xargs>
+		<Example find>
+			$ find /usr/share/ -type f -name '*.txt' -exec echo hi i found a file {} yay ';'
+				"-exec" flag tells find command , for each file that matches the criteria so far, execute a command
+				the general form is 
+					-exec command arguments {} \;
+					-exec command arguments {} ';'
+
+			$ find ... -exec command {} +
+				this is a variant of find ... -exec that changes how often the command is executed
+				
+				$ find -type f -exec rm {} \;
+					rm file1
+					rm file2
+					rm file3
+				$ find -type f -exec {} +
+					rm file1 file2 file3	
+
+		<xargs command> 
+			xargs reads items from standard input (stdin) and executes a command using those items as arguments	
+			in practical terms it acts like a bridge between a command that produces output and a command which expects
+			command-line arguments
+
+		<Example xargs>
+			$ find . -name '*.txt' | xargs rm
+				turns the output of find into arguments for rm
+
+			$ echo a b c d e f | xargs -n 2 echo
+				a b
+				c d 
+				e f
+			$ echo a b c | xargs -t echo
+				echo a b c
+				a b c 
+				this flag is useful for debugging (check what is executed)
+			$ find . -name '*.txt' | xargs -I {} echo Found file: {} 2>/dev/zero
+				by default xargs appends arguments at the end of the command
+				"-I" allows to insert arguments anywhere
+			$ find . -type f -name '*.txt' -print0 |xargs -0 -I {} echo found file : {} 2>/dev/null
+				safe usage with null delimiters	
+				"-print0" separates the files with a null byte
+				"-0" tells xargs to expect null-separated input
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 6
+--------------------------------------------------------------------------------------------------------------------
+## section 00 BASH ARGUMENTS 
+## section 01 PIPE STATUS
+## section 02 TIMING COMMANDS 
+--------------------------------------------------------------------------------------------------------------------
+
+## section 00 BASH ARGUMENTS 
+
+<Important "-x">
+	$ bash -x myscript.sh
+		"-x" flag works as a debugger 
+			expands variables , command substitution and arithmetic
+			prints the resulting command
+			executes the commands 
+		it can be set inside the script and it has the same result
+		<Example>
+			#!/usr/bin/env bash
+			set -x 
+			echo something
+			set +x
+			....
+		In the example above, we use "+x" and "-x" flags to se debugging on a section	
+<Important PS4>
+	You can modify the PS4 variable, modyfing the debug part of your script
+	<Example section_00/00-simple-script>
+		$ bash -x 00-simple-script
+			+ first_name=dave
+			+ last_name=cash
+			+ full_name='dave cash'
+			+ [[ dave == dave ]]
+			+ echo 'oh hey , it'\''s dave'
+			oh hey , it's dave
+			+ echo 'Hello dave cash!'
+			Hello dave cash!
+		$ PS4='hello: ' bash -x 00-simple-script
+			hello: first_name=dave
+			hello: last_name=cash
+			hello: full_name='dave cash'
+			hello: [[ dave == dave ]]
+			hello: echo 'oh hey , it'\''s dave'
+			oh hey , it's dave
+			hello: echo 'Hello dave cash!'
+			Hello dave cash! 
+		<Idea>
+			You can use the user input to decide at runtime if the flag shall be turned on or not
+
+<Important "-n">		
+	$ bash -n 01-syntax-error
+		"-n" flag is doing syntax check
+			it reads the script
+			parses it according to bash grammar
+			reports syntax errors
+			skips execution entirely
+
+<Important "-u">
+	$ bash -u 02-undefined
+		"-u" flag , bash treats any reference to an unset variable as an error and immediately aborts
+			execution
+
+## section 01 PIPE STATUS
+	<Important>
+		"PIPESTATUS" is a special array variable which captures the exit status of each command in 
+			the most recently executed pipeline.
+		<Example>
+			$ cmd1 | cmd2 | cmd3
+			$ echo "${PIPESTATUS[@]}"
+			exitcode_cmd1 exitcode_cmd2 exitcode_cmd3
+			
+			$ echo "${PIPESTATUS[0]}"
+			exitcode_cmd1 
+## section 02 TIMING COMANDS
+	<Important>
+		the "time" command reports how long a command takes to run, using three different measurements
+
+		<Example>
+			$ time ls
+			real    0m2.431s
+			user    0m1.892s
+			sys     0m0.476s
+				real - the actual elaspsed time
+					what a human with a stop watch would measure
+				user - time spent executing your program's code in user space
+					includes CPU time across all cores
+					<Example>
+					2 CPU cores used for 1 second
+					user = 2s , real = 1s
+				sys - system CPU time
+					time spent executing kernel code on behalf of your program
+					file I/O
+					memory allocation
+					process creation
+					system calls
+##
+	<Interesting>
+		
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 7
+--------------------------------------------------------------------------------------------------------------------
+## section 00 SOURCING CODE 
+## section 01 CURLIES VS PARENS
+## section 02 RETURN VS OUTPUT
+## section 03 CHAPTER RECAP
+--------------------------------------------------------------------------------------------------------------------
+
+## 00 SOURCING CODE
+
+	<Definition source>
+		In Bash source is a builtin command.
+		It means read and execute commands from a file in the current shell environment.
+		Implications:
+			No process fork
+			No envrionment isolation
+			Full access to-and modification of-the current shell state
+		Commonly used for:
+			Environment setup
+			Configuration files
+			Function libraries
+
+        <Definition sourced script>
+		In Bash, a sourced script is a script that is executed in the current shell process,
+		not in a new subprocess.
+		Example:
+			source script.sh
+			OR
+			. script.sh
+	
+	<Sourced VS Executed Script>
+		Executed script:
+			./script.sh
+				bash starts a new subshell
+				the script runs in that subshell
+				!!!! changes to variables, working directory, or functions do not affect the parent shell
+
+		Sourced script: 
+			source script.sh
+			OR
+			. script.sh
+				NO subshell
+				runs inside the current shell
+		Common real-world uses of sourced scripts:
+			~/.bashrc
+			~/.bash_profile
+			~/.profile
+
+	<Example "if ! (return 2>/dev/null); then">
+		Check "./lib/greetings" for more context
+		"return" is only valid when a script is sourced or inside a function
+		"return" is illegal in a directly executed script	
+
+		Example: somescript.sh
+		<#!/usr/bin/env bash
+
+			greet() {
+				echo "hello $1"
+			}
+			
+			goodbye() {
+				echo "goodbye $1"
+			}
+			
+			if ! (return 2>/dev/null); then
+				greet dave
+				goodbye john
+			fi>
+
+		./somescript.sh
+			the script is executed directly
+			"return" is illegal in this script, condition exit code will be non-zero
+			non-zero exit code from "return" will be sent to "/dev/null"
+			the "!" negates the output so the output will be 0
+				greet dave && goodbye john will be executed
+
+		source somescript.sh
+			the script is sourced
+			"return" is legal
+			the "return" exit code is zero , it will be negated so the whole condition will 
+			evaluate to non-zero , condition fails the block is skipped. 
+
+## 01 CURLIES VS PARENS
+	When modifying the function syntax tu use parens instead of curlies
+	the function will run in a subshell 
+		<Example>
+			<#!/usr/bin/env bash
+
+				greet() (
+					echo "hello $1"
+				)
+				
+				goodbye() (
+					echo "goodbye $1"
+				)
+
+	<Syntax curly vs parens>
+		Function:	
+			my_function () {...}  - will run in the current shell
+			my_function () (...)  - will run in a subshell
+		Function call:
+			{ my_function "parameter"; } - will run in the current shell
+			( my_function "parameter" ) - will run in the current subshell
+
+	<!!! Be Careful with curlies>
+		Even though 
+			"{ my_function "parameter"; } - will run in the current shell", adding the pipe will make the command run in a subshell
+			{ my_function "parameter" | <some_command> ;} - this will run in a subshell
+
+## 02 RETURN VS OUTPUT
+	When running a command , the operating system (unix-like) operating systems , forks and execs
+	
+	<Important Exit Codes>
+		Be careful with exit codes in scripts, the exit code are storred in 8 bit integers (values 0-255).
+		A value greater than 255 will overflow
+		Example:
+			my_func () {
+				echo "YSAP"
+				return 300
+			}
+		when calling the function the exit code will be "44" not "300" 
+
+	<Command substitution>
+		We have the following bash script:
+			#!/usr/bin/env bash
+
+			my_func () {
+				echo 'this goes to stdout' >&1
+				echo 'this goes to stderr' >&2
+			}
+			
+			echo "command substitution captures only file descriptor 1"
+			var_func=$(my_func)
+			code_func=$?
+		The debugger:
+			+ echo 'command substitution captures only file descriptor 1'
+			command substitution captures only file descriptor 1
+			++ my_func
+			++ echo 'this goes to stdout'
+			++ echo 'this goes to stderr'
+			this goes to stderr
+			+ var_func='this goes to stdout'
+			+ code_func=0
+			+ echo 'output=this goes to stdout, code=0'
+			output=this goes to stdout, code=0
+		Explanation(Short):
+			Command substitution captures only file descriptor 1 (stdout)
+			File descriptor 2 (stderr) is not captured unless explicitly redirected
+		Explanation(Process step by step):
+			Bash creates a pipe
+			Bash forks a subshell
+			In the subshell:
+				FD 1 (stdout) -> connected to the pipe
+				FD 2 (stderr) -> unchanged (still pointing to the terminal)
+			Bash executes my_func in the subshell
+				my_func
+				 ├─ fd 1 → pipe → captured into var_func
+				 └─ fd 2 → terminal → printed immediately
+
+			
+## 03 CHAPTER RECAP
+	!!! The explanation bellow is made on the script 03_better 
+	<Syntax associative arrays>
+		Declaration:
+			declare -A shells
+				creates an empty associative array named shells
+	<Reading line by line from file>
+		while IFS=: read -r name pass uid gid gecos home shell; do
+			IFS=: splits the line on :
+			read -r reads one line without interpreting backslashes
+				read exactly what is in the file do not interpret it , do not interpret "\" 
+			fields are assigned left-to-right to variables (name,pass,uid...)
+	<Populating associative arrays>
+		shells[$name]=$shell
+	<Add/update array entries>
+		shells["username"] = "login_shell"
+	<End of Loop / Input redirection>
+		done < /etc/passwd
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 8
+--------------------------------------------------------------------------------------------------------------------
+## section 00 PARAMETER EXPANSION 
+## section 02 
+## section 03 
+--------------------------------------------------------------------------------------------------------------------
+
+
+## section 00 PARAMETER EXPANSION 
+	<Syntax Caveat>
+		Check the script "00_intro_param-expansion"
+			Example:
+				variable="some.string"
+				echo ${variable^s} 
+				Some.string
+					!!! the above will capitalize the first char of the string , IF AND ONLY IF, the first char = s
+				
+				echo ${variable^n}
+				some.string				
+					!!! As stated above if the first char is not the s(in our example), than nothing happens to the expansion
+				
+				echo ${variable^^[sm]}
+				SoMe.String

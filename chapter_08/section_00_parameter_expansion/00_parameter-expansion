@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+#echo "Setting default values for variables"
+#echo "Using the syntax: \"\${1:-Some_Value}\""
+#first_name=${1:-Steve}
+#if [[ -n $1 ]]; then
+#	echo -e "The first name is : $first_name\n"
+#else
+#	echo -e "The default value for \"\${first_name}\" is: $first_name\n"
+#fi
+#
+echo "Setting an error message when no parameter is provided"
+echo "Syntax: \"\${1:?}"
+half_name=${1:?}
+echo -e "The half name is: $half_name\n"
+
+#echo "Setting an error message when parameter is not provided"
+#echo "Syntax: \"\${1:?'The Error message'}\""
+#second_name=${1:?'You must supply a name'}
+#if [[ -n $1 ]];then
+#	echo -e "The second name is : $second_name\n"
+#fi
+
+#echo "Setting default value using variable"
+#echo "The syntax is: \"\${1:-\$VARIABLE}\""
+#third_name=${1:-$USER}
+#if [[ -n $1 ]]; then
+#	echo "The third name has been provided: $third_name\n"
+#else
+#	echo -e "No param has been provided, here is your username: $third_name\n"
+#fi

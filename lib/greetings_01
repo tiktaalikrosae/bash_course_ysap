@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+greet() {
+	name=$1
+	echo "hello $name"
+}
+
+goodbye() {
+	name=$1
+	echo "goodbye $name"
+}
+# the same can be achieved with declaring the variables scope as local in the function
+# example "local name=$1"
+
+if ! (return 2>/dev/null); then 
+	greet dave
+	goodbye john
+fi

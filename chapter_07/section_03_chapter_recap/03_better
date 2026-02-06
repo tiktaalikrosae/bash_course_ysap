@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+declare -A shells
+while IFS=: read -r name pass uid gid gecos home shell; do
+	#echo "found user $name"
+	#continue
+
+	# skip comments
+	if [[ $name == '#'* ]]; then
+		continue
+	fi
+	if [[ -z $shell ]]; then
+		continue
+	fi
+
+	if (( uid < 1000 )); then
+	       continue
+	fi
+
+	shells[$name]=$shell
+	echo "$name has the shell: ${shells[$name]}"
+done < /etc/passwd
+
+declare -p shells
+
+#echo "$ has the shell: ${shells[ubuntu]}"
+#echo "dave has the shell: ${shells[tss]}"
+#echo "dave has the shell: ${shells[vagrant]}"

@@ -126,6 +126,7 @@
 --------------------------------------------------------------------------------------------------------------------
 ## section 00 CUT and TR 
 ## section 01 SED, AWK, & GREP
+## section 02 FIND 
 --------------------------------------------------------------------------------------------------------------------
 	
 	## section 00 CUT and TR 
@@ -139,4 +140,71 @@
 
 
 	## section 01 SED, AWK, & GREP
-		
+		#### check the notes for usage and gotchas
+	## section 02 FIND 
+		#### check the notes for usage and gotchas
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 6
+--------------------------------------------------------------------------------------------------------------------
+## section 00 BASH ARGUMENTS 
+## section 01 PIPE STATUS 
+## section 02 TIMING COMMANDS 
+--------------------------------------------------------------------------------------------------------------------
+
+	## section 00 BASH ARGUMENTS 
+		### check 00-simple-script with "-x" flag
+			#### use "-x" to debug your scripts
+			#### modify PS4 to change the debug part of the script
+		### check 01-syntax-error
+			#### use "-n" flag for syntax checks
+		### check 02-undefined
+			#### use "-u" flag to check unset variables 
+--------------------------------------------------------------------------------------------------------------------
+# chapter 7
+--------------------------------------------------------------------------------------------------------------------
+## section 00 SOURCING CODE 
+## section 01 CURLIES VS PARENS
+## section 02 RETURN VS OUTPUT
+## section 03 CHAPTER RECAP
+--------------------------------------------------------------------------------------------------------------------
+
+	## section 00 SOURCING CODE 
+		### check 00_say-bye && 00_say-hi
+			#### sourcing files
+			#### external function calls
+		### check 00_say-hi_sourcing_logic && 00_say-hi_sourcing_parameter
+			#### sourcing files using path and sourcepath option  
+	## section 01 CURLIES VS PARENS
+		### check curly-vs-parens
+			#### function call in a subshell 
+			#### function call in the current shell
+	## section 02 RETURN VS OUTPUT
+		### check 02_file-descriptor-redirects
+			#### command substitution captures file descriptor 1
+			#### how to capture file descriptor 2 as well
+		### check "index - command substitution" 
+			#### step by step explanation for 02_file-descriptor-redirects
+		### check 02_file-descriptor-redirects-examples
+			#### command substitution
+			#### redirections
+			#### function execution
+			#### file descriptors redirect  
+		### check 02_return-codes && index 
+			#### exit codes - 8 bit integers
+			 
+		### check 03_chapter_recap
+			#### declaring associative arrays
+			#### reading files line by line
+			#### populating associative arrays
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 8
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Parameter expansion 
+## section 01 
+## section 02 
+## section 03 
+--------------------------------------------------------------------------------------------------------------------
