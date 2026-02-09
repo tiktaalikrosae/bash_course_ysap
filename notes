@@ -614,8 +614,7 @@
 # chapter 8
 --------------------------------------------------------------------------------------------------------------------
 ## section 00 PARAMETER EXPANSION 
-## section 02 
-## section 03 
+## section 02 ARRAY EXPANSION 
 --------------------------------------------------------------------------------------------------------------------
 
 
@@ -631,6 +630,83 @@
 				echo ${variable^n}
 				some.string				
 					!!! As stated above if the first char is not the s(in our example), than nothing happens to the expansion
+
 				
 				echo ${variable^^[sm]}
 				SoMe.String
+
+## section 02 ARRAY EXPANSION 
+	<Array Expansion !Important Syntax>
+		!!! This was already covered as topic but important not to forget
+		!!! QUOTE YOUR EXPANSIONS
+			When you want to loop over the elements of an array
+				The syntax : "${arr[@]}"
+				
+				Example:
+					arr=(foo bar baz)
+					printf '%s\n' "${arr[@]}"
+						foo
+						bar
+						baz
+			When you want to st"stringify" an array
+				The syntax: "${arr[*]}"	
+
+				Example:
+					arr=(foo bar baz)
+					(IFS=_; echo "${arr[*]}")
+						foo_bar_baz
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 9
+--------------------------------------------------------------------------------------------------------------------
+## section 00 BASIC GLOBBING 
+## section 02 EXTENDED GLOBBING	 
+--------------------------------------------------------------------------------------------------------------------
+
+## section 00 BASIC GLOBBING
+	<Basic pattern expansion examples>
+		* 	matches any string
+		?	matches exactly 1 character
+		[abc]	matches one character from the set 
+		[a-z] 	matches a range
+		[^a-z]	negated range(not in the set)
+
+
+## section 01 EXTENDED GLOBBING	 
+	<!History Expansion>
+		"set -H" scans each command line for ! and replaces it with text 
+			from your command line history
+
+		Example
+			echo hello
+			echo !$
+				will expand to echo hello
+				because !$ means "the last argument of the previous command"
+		Common history 
+			!!		entire previous command
+			!$		last argument of the previous command
+			!^		first argument of the previous command
+			!n		command number n
+			!string 	last command starting with string	
+
+	<!Extended Globbing>
+		"shopt -s extglob" enables extended globiing patterns
+			adds pattern operators beyond "*,? and []"
+		
+		?(pat)	zero or one match of pat
+		*(pat)	zero or more matches of pat
+		+(pat)	one or more matches of pat
+		@(pat)	exactly one match of pat
+		!(pat)	anything except pat
+
+
+## section 02 EXTENDED GLOBBING	 
+	<!bash globbing options>
+		globstar - recursive ** matching
+			Enables the ** to match directories recursive
+
+		nullglob
+			Unmatched patterns disapear
+
+		dotglob
+			include dotfiles

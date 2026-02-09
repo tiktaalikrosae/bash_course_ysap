@@ -204,7 +204,74 @@
 # chapter 8
 --------------------------------------------------------------------------------------------------------------------
 ## section 00 Parameter expansion 
-## section 01 
-## section 02 
-## section 03 
+## section 01 Array expansion 
 --------------------------------------------------------------------------------------------------------------------
+
+## section 00 Parameter expansion 
+	### check 00_intro_param-expansion
+		#### capitalizing 
+			##### the nth letter of a string
+			##### the whole string
+			##### specific letter of a string
+			##### first occurence of a letter
+			##### a pattern in a string
+		#### length of a string
+		#### uppercasing a string
+		#### lowercasing 
+			##### the string
+			##### the first char 
+			##### the nth char
+	### check 00_parameter-expansion
+		#### setting 
+			##### default value for variable
+			##### default error message where no param is provided
+			##### error message where no param is provided
+	### check 00_alternative_for_tr	
+		#### replace
+			##### 1st occurence of a char
+			##### all occurences of a char
+			##### all occurences of a set of chars
+	### check 00_substrings
+		#### create substrings
+			##### starting at pos X
+			##### starting at pos X ending at pos Y
+			##### X to Y but going backwards
+	### check 00_char-by-char
+		#### self explanatory name
+	
+## section 01 Array expansion 
+	### Check 01_printf_intro
+		#### Using printf to
+			##### iterate over array elements
+			##### iterate starting at pos n
+			##### iterate starting at pos n until pos k
+			##### translating characters (tr alternative)
+			##### alternative to basename and dirname
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 9
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Basic Globbing 
+## section 01 Extended Globbing 
+--------------------------------------------------------------------------------------------------------------------
+
+
+## section 00 Basic Globbing 
+	### check 00_basic_globbing
+		#### listing dir content 
+		#### listing dir content using printf
+	
+## section 01 Extended Globbing 
+	### check 00_extended_globbing
+		#### bash features
+			#### history expansion
+			#### extended globbing patern
+		#### extended globbing options
+			#### matching patterns 
+				##### negation, exclude pattern
+				##### zero or more repetitions  
+				##### once or more repetitions
+				##### exactly one pattern
+				##### alternative with glob wildcards
+## section 02 Glob Shell Options
+	
