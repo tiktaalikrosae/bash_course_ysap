@@ -710,3 +710,17 @@
 
 		dotglob
 			include dotfiles
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 10
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Brace Expansion
+## section 01 
+--------------------------------------------------------------------------------------------------------------------
+
+## section 01 Braces and Globbing
+	<!Important>
+		Braces expansion just looks at the strings 
+		Globbing and wildcards do actually look at the underlying file system
+
+			

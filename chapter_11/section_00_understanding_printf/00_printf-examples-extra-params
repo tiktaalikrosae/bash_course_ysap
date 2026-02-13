@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+echo "quoted argument - safe reuse %q"
+printf '%q' 'foobar$@someting'

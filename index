@@ -275,3 +275,30 @@
 				##### alternative with glob wildcards
 ## section 02 Glob Shell Options
 	
+--------------------------------------------------------------------------------------------------------------------
+# chapter 10
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Brace Expansion
+## section 01 Braces and Globbing
+## section 02 Numeric Brace Expansion
+--------------------------------------------------------------------------------------------------------------------
+
+## section 00 Brace Expansion
+	### check 00_brace_expansion_intro
+		#### brace expansion
+			##### basic
+			##### using variables
+			##### using arrays
+			
+
+## section 01 Braces and Globbing
+	### check 01_braces_and_globbing
+		### brace expansion
+		### globbing and wildcards
+		### difference between brace expansion and wildcards
+
+## section 02 Numeric Brace Expansion
+	### check 02_num-brace-expansion
+		#### expand to a range
+		#### expand to range with step inc
+		#### c-style for loops 
