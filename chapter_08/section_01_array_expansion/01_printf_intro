@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+arr=(alpha bravo charlie delta echo foxtrot golf hotel)
+
+echo "Using printf to iterate over the array elements"
+echo "syntax: printf '%s\n' \"\${arr[@]}\" "
+printf '%s\n' "${arr[@]}"
+
+echo
+echo "iterate over the array elements startting at pos \"n\""
+echo "syntax: printf '%s\n' \"\${arr[@]}:n\" "
+printf '%s\n' "${arr[@]:2}"
+
+echo
+echo "iterate startting at pos \"n\" until pos \"k\""
+echo "syntax: printf '%s\n' \"\${arr[@]}:n:k\" "
+printf '%s\n' "${arr[@]:2:4}"
+
+echo
+echo "translating characters / check section 00 / alternative for tr"
+echo "syntax: printf '%s\n' \"\${arr[@]//a/X}\" "
+echo "replace all a's wit X's"
+printf '%s\n' "${arr[@]//a/X}"
+
+echo 
+echo "remove character starting at the end"
+echo "check dirname syntax:"
+echo "check section 00 / alternative for tr"
+echo "syntax: printf '%s\n' \"\${arr[@]%a} "
+printf '%s\n' "${arr[@]%a}"
+
+echo 
+echo "remove character starting at the begining"
+echo "check basename syntax:"
+echo "check section 00 / alternative for tr"
+echo "syntax: printf '%s\n' \"\${arr[@]#a} "
+printf '%s\n' "${arr[@]#a}"
