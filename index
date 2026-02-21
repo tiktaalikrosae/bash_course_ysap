@@ -302,3 +302,94 @@
 		#### expand to a range
 		#### expand to range with step inc
 		#### c-style for loops 
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 11
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Printf 
+## section 01 Date Fromatting 
+## section 02 Regular Expressions
+--------------------------------------------------------------------------------------------------------------------
+
+## 11.00 Printf 
+	### check 00_printf-examples-string
+		#### basic usage
+		#### padding (left and right justified)
+		#### padding given as argument
+	#### check 00_printf-examples-integers
+		#### basic usage
+		#### padding (left and right justified)
+		#### octal params (check notes for base forcing format)
+		#### hexadecimal params
+	#### check 00_printf-examples-integers
+		#### expand
+			##### backslash escape sequiences %b
+			##### quoted argument, safe reuse %q
+			##### saving strings in variables
+## 11.01 Date Fromatting 
+	### check 01_date-formatting
+		#### date formatting 
+			##### using variable
+			##### using printf
+			##### check shell variables (notes)
+
+## 11.02 Regular Expressions 
+	### check 02-simple
+		#### basic regular expressions usage
+		#### BASH_REMATCH variable (check notes)
+	### check 02-fine
+		#### regular expressions with fork and exec
+	### check 02-good
+		#### regular expressions no fork, faster exec
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 12
+--------------------------------------------------------------------------------------------------------------------
+## section 00 Brackets vs Test 
+## section 01 Special Strings
+## section 02 
+--------------------------------------------------------------------------------------------------------------------
+
+## 12.00 Brackets vs Test
+	### Check 00-simple-test
+		#### basic test usage
+	### check 01-simple-[
+		#### basic '[' usage
+	### check 02-simple-[[
+		#### basic '[[' (test) usage
+	### check 03-patterns
+		#### basic '[[' usage
+		#### patterns matching
+	### check 04-pattern-fail
+		#### '[' usage gotchas
+		#### failing patterns matching
+	### check 05-disable-pattern
+		#### '[[' usage 
+		#### disable patterns matching syntax
+	### check 06-numbers
+		#### '[[' usage
+		#### number comparisson gotchas
+	### check 07-numbers-fix-1
+		#### '[[' correct integers syntax
+		#### number comparisson gotchas
+	### check 08-numbers-fix-2
+		#### '((' usage 
+		#### integers usage correct syntax
+	### check help '[['
+	### check help '['
+	### check type -a '['
+
+## 12.01 Special Strings 
+	### check 12_01_00-special-strings-syntax
+		#### using '...'
+		#### using '...' no expansion
+		#### using "..." will expand
+		#### using -e flag
+		#### alternative syntax for -e
+	### check 12_01_01-special-strings-examples
+		#### using special characters
+			##### \n - newline
+			##### \b - backspace 
+			##### \v - vertical newline
+		#### why special characters are useful

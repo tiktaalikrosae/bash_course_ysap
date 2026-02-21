@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-name="mada"
-echo "hello $name"
-

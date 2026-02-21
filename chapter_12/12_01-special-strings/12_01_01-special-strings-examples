@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+echo "using newline \\n"
+echo $'foo\nbar'
+
+echo
+echo "using vertical newline \\v"
+echo $'foo\vbar\vbaz'
+
+echo
+echo "using backspace \\b"
+echo $'foo\bbar'
+
+echo
+echo "using backspace \\b"
+echo $'foo\b\bbar'
+
+echo
+echo "using backspace \\b" 
+echo "technically the characters are still there"
+echo "the terminal is just hiding them from us"
+echo $'foo\b\bbar' | xxd
+
+echo 
+echo "special characters are useful"
+echo "ex: creating tab character"
+tab=$'\t'
+echo "$tab some string"
+echo "some${tab}buddy"

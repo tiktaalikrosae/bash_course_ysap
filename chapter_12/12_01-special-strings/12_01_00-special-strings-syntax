@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+echo "simple echo no quotation"
+echo hello
+
+echo
+echo "echo with '...' quotation"
+echo 'hello'
+
+echo
+echo "using '...' will not expand \$"
+echo 'hello $USER'
+
+echo
+echo "using \"...\" will expand \$"
+echo "hello $USER"
+
+echo 
+echo "using special string \\t"
+echo "hello\t$USER"
+
+echo 
+echo "special string interpretation flag -e"
+echo -e "hello\t$USER"
+
+echo 
+echo "expanding special characters alternative syntax"
+echo $'hello\t$USER'
+
+echo 
+echo "alternative syntax using variables and '...'"
+var=$'hello\tworld'
+echo $var
+
+echo 
+echo "alternative syntax using variables and \"...\""
+bar=$'hello\tworld'
+echo "$bar"

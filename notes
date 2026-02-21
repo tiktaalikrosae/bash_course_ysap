@@ -634,7 +634,32 @@
 				
 				echo ${variable^^[sm]}
 				SoMe.String
+	<!Important Parameter Expansion - Prefix Replacement>
+		Bash Manual 
+			${parameter/pattern/string}
+			${parameter/#pattern/string}
+			${parameter/%pattern/string}
 
+		Example:
+			variable=samestring
+			${variable/.../...}
+				Operates on the value of variable
+				Produces a new string
+				Does not modify variable
+		Patterns
+			${variable/pattern/replacement}
+				Replaces first match everywhere
+			
+			${variable//pattern/replacement}
+				Replaces all the matches
+			
+			${variable/#pattern/replacement}
+				Replaces prefix
+
+			${variable/%pattern/replacement}
+				Replaces suffix
+
+		
 ## section 02 ARRAY EXPANSION 
 	<Array Expansion !Important Syntax>
 		!!! This was already covered as topic but important not to forget
@@ -724,3 +749,117 @@
 		Globbing and wildcards do actually look at the underlying file system
 
 			
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 11
+--------------------------------------------------------------------------------------------------------------------
+## 11.00 Understanding printf
+## 11.01 Date Fromatting 
+## 11.02 Regular Expressions 
+## 11.03 Brackets vs. Test 
+--------------------------------------------------------------------------------------------------------------------
+
+## 11.00 Understanding printf
+	<!Important> 
+		Numeric formats in bash
+			Decimal (Base 10)
+				No Prefix
+				Digits: 0-9
+
+			Octal (base 8)
+				Prefix 0
+				Digits 0-7
+
+			Hexadecimal (base 16)
+				Prefix 0x or 0X
+				Digits 0-9, a-f, A-F
+
+	<!Force Base>
+		Syntax: base#number
+		Examples:
+			printf '%d\n' 10#08   #decimal 8
+			printf '%d\n' 8#10    #octal 10 -> decimal 8
+			printf '%d\n' 16#ff   #hex ff -> 255
+
+	<!Important %b>
+		%b in printf does not print "hex numbers"
+			it prints raw bites
+
+		Common escape sequences expanded by %b
+			\n 	newline
+			\t	tab
+			\r	carriage return
+			\a	bell
+			\b 	backspace
+			\\	backslash
+
+	<! Single Quotes vs Double Quotes >	
+		Single quotes '...'
+			No expansion
+			Everything inside is literal
+			What you see is what you get
+
+		Double quotes "..." expands
+			$variables
+			$(command substitution)
+			$((arithmetic))
+			backslash escapes like \", \\, \$
+
+## 11.01 Date Fromatting 
+	<!Date Format>
+		Check Manpage of strftime
+			$ man strftime
+
+	<!Interesting>
+		Shell variables
+			$SECONDS - number of seconds that the shell was running 
+			$EPOCHSECONDS - number of seconds since unix epoch
+			$EPOCHREALTIME - number of seconds since unix epoch with microseconds precision
+
+	<!printf params>
+		printf 'The date is %(%Y/%m/%d %H:%M:%S)T name=%s\n' -1 mada
+			-1 - substitute for now
+			for T conversion 
+				non-negative values -> explicit epoch seconds
+				negative values -> current time
+## 11.02 Regular Expressions 
+	<!Important>
+		BASH_REMATCH variable
+			Records which part of the string matched the pattern
+		BASH_REMATCH[0]
+			Entire regex match
+		BASH_REMATCH[1]
+			Text matched by the 1st parenthesized group
+		BASH_REMATCH[2]
+			Text matched by the 2nd parenthesized group
+		
+## 11.03 Brackets vs. Test 
+	<!Important test>
+		Test OR '[' is a shell builtin
+			type -a test
+			test is a shell builtin
+			test is /bin/test
+		
+			type -a '['
+			[ is a shell builtin
+			[ is /bin/[
+
+		Cool Example
+			/bin/[ -f /etc/passwd ]
+			echo $?
+			0
+		!!!! When using '[' quote your expansions, because it is being EXECUTED
+		AS A PROGRAM 
+
+	<!Important '[[' >
+		[[ is a shell keyword
+		With '[[' you do not have to quote your expansions, because it is 
+		PROCESSED AS KEYWORD 
+
+	<!Important '[' vs '[[' >
+		You can "get away" using '[[' with things that you can not by using '['
+
+		With '[' quote your expansions, because it is being EXECUTED
+		AS A PROGRAM 
+		With '[[' you do not have to quote your expansions, because it is 
+		PROCESSED AS KEYWORD 
