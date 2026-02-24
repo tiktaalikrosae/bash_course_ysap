@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+for f in $(ls files); do
+	echo "file is $f"
+done
+
+# having files with whitespace chars in them will break this logic
+# file named a    b.txt
+# will be listed as a and b.txt

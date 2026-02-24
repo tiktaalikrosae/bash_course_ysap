@@ -131,3 +131,8 @@ Command:
 	!!! Important
 	"/" can be replace by any other character in the sed command
 		$ cat /etc/passwd | grep vagrant | cut -d : -f 1,7 | sed -e 's#/bin#@lin#'	
+
+
+## Chapter 14_02_is_a_tty
+	ls --color=always | cat
+		# check --color flag

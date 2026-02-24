@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+if [[ -t 1 ]]; then
+	tput setaf 2
+	echo stdout is a tty
+	tput sgr0
+else
+	echo stdout is not a tty
+fi
+
+# executing the script with ./14_02_00-check-terminal - is a tty
+# ./14_02_00-check-terminal | cat - is not a tty
+# ./14_02_00-check-terminal | less - is not a tty
+#
+# for the notes, if it is not outputting direct, but to a pipe - is not a tty

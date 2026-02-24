@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+s=$'\e[33mHello World\e[0m'
+
+echo "$s"
+
+echo "${#s}"
+
+# it will echo out 20 as length
+# there are 11 printable characters Hello World
+# but also 9 unprintable characters

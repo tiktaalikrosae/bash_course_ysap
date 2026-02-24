@@ -777,9 +777,14 @@
 	<!Force Base>
 		Syntax: base#number
 		Examples:
-			printf '%d\n' 10#08   #decimal 8
-			printf '%d\n' 8#10    #octal 10 -> decimal 8
-			printf '%d\n' 16#ff   #hex ff -> 255
+			printf '%d\n' $((10#08))   	#decimal 8
+			printf '%d\n' $((8#10))    	#octal 10 -> decimal 8
+			printf '%d\n' $((16#ff))   	#hex ff -> 255
+			OR
+			printf '%d\n' 255		# decimal
+			printf '%o\n' 255		# octal
+			printf '%x\n' 255		# hexadecimal
+			printf '%X\n' 255		# hexadecimal
 
 	<!Important %b>
 		%b in printf does not print "hex numbers"
@@ -863,3 +868,54 @@
 		AS A PROGRAM 
 		With '[[' you do not have to quote your expansions, because it is 
 		PROCESSED AS KEYWORD 
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 13
+--------------------------------------------------------------------------------------------------------------------
+## 13.00 Trap Signals 
+## 13.01 
+## 13.02 
+## 13.03 
+--------------------------------------------------------------------------------------------------------------------
+
+## 13.00 Trap Signals 
+	<?What is a signal>
+		A signal is a small message which says: "something happened"
+		It does not carry much data, just an identifier like SIGINT, SIGTERM, etc.
+		Signals are commonly used to: 
+			Stop or kill a program
+			Interrupt a program (like pressing Ctrl+C)
+			Notify a process of errors or system events
+			Tell a process to reload configuration or cleanup
+			Examples:
+				SIGINT		Interrupt (Ctrl+C)
+				SIGTERM		Request graceful termination
+				SIGKILL		Force kill (cannot be ignored)
+				SIGALARM	Timer expired
+			When a signal arrives(when a process receives a signal, it can):
+				1. Terminate immediately (default behaviour for many signals)
+				2. Ignore the signal (some signals)
+				3. Handle the signal with a custom function (signal handler)
+
+	<?What are shell hooks>
+		
+	<?What trap is/does>
+		Trap tells the shell 
+			"When a specific signal event occurs, execute this command"
+		Syntax
+			trap 'COMMAND' SIGNAL [SIGNAL ...]
+
+	<?Exit>
+		Exit is NOT a Unix signal like SIGINT and SIGTERM
+		It is a Bash pseudo-signal that fires whenever the shell is about to exit:
+			Script reaches the end
+			exit is called
+			an error causes termination
+			a signal like SIGTERM kills the script
+	<!Interesting>
+		help trap
+			Check the trap builtin documentation
+		trap -l
+			Check all trap signals
+
+	
