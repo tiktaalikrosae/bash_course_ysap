@@ -873,9 +873,7 @@
 # chapter 13
 --------------------------------------------------------------------------------------------------------------------
 ## 13.00 Trap Signals 
-## 13.01 
-## 13.02 
-## 13.03 
+## 13.01 Named Pipes 
 --------------------------------------------------------------------------------------------------------------------
 
 ## 13.00 Trap Signals 
@@ -912,10 +910,86 @@
 			exit is called
 			an error causes termination
 			a signal like SIGTERM kills the script
+	<?Debug>
+		Debug is also a pseudo-signal, which only exists to trigger a hook
+		From Bash perspective:
+			"If DEBUG trap is set, execute before every simple command"
 	<!Interesting>
 		help trap
 			Check the trap builtin documentation
 		trap -l
 			Check all trap signals
 
+	<?SIGINFO>
+		SIGINFO , by default, causes the process (or the shell)
+			to print a brief status report then continue running
+		not all systems support it (on macos ctrl + t)
+
+
+
+## 13.01 Named Pipes
+	<?Pipes>
+		Pipes are a mechanism for connecting processes so that the output
+		of one command becomes the input of another
+		
+		<!Important>
+		Each side of a pipe runs in a subshell
+
+		mkfifo <pipe_name>
+			this command will create a pipe
+	<!Syntax>
+		You can send programs in the background
+		by adding the ampersand &, sign at the end 
+		of the command
+
+		script &
+
+	<!exec>
+		The 'exec' command is a powerful shell builtin
+		It is used to replace the current shell process
+			with a new command process
+		Unlike typical commands that create a new process, 
+			'exec' transforms the existing process
+		'exec' overrides the current shell session with a specified
+			command without creating a new process.
+		'exec' is also used to manipulate file descriptors
+			exec {fd}>file		# open file for writing, assign FD
+			exec {fd}<file		# open file for reading
+			exec {fd}<>file		# read/write
+			exec {fd}>&1		# duplicate FD (stdout)
+			exec {fd}>&0		# duplicate FD (stdin)
+			exec {fd}>&-		# close FD 
+
+		<!vi vs cat>
+			cat just dump bytes
+			vi interprets control characters
+			
+			<!Example>
+				try and cat readme.md (chapter 13_01_named_pipes)
+					You can see a nice diagram explaining (s) 13_01_03-all-in-one
+					The reason is that the terminal is UTF-8 capable
+				try and vi readme.md
+					You can see some unreadable byte strings
+				try vim + "set encoding=utf-8" readme.md	
+
+
+--------------------------------------------------------------------------------------------------------------------
+# chapter 14
+--------------------------------------------------------------------------------------------------------------------
+## 14.00 Color Output 
+## 14.01 Cursor Commands 
+## 14.00 Is a TTY 
+--------------------------------------------------------------------------------------------------------------------
+
+## 14.00 Color Output
 	
+	<!ANSI Escape Characters>
+		In Bash the sequence \e is not interpreted during normal variable assignment 
+			or inside double quotes 
+		variable=\e	# becomes literal "e"
+		variable="\e"	# becomes literal "\e"
+
+		Bash will only translate escape sequence when using ANSI-C quoting
+		variable=$'\e'
+
+

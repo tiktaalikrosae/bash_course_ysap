@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+echo "Print 'a' and newline"
+printf '%b' '\x61' '\x0a'
+	# %b prints the string while interpretting backslash escape sequences
+
+echo "check the hexdump of print 'a' and newline"
+printf '%b' '\x61' '\x0a' | xxd
+
+echo
+echo "print unprintable - escape sequence"
+printf '%b' '\x1b' | xxd
+
+echo
+echo "print unprintable - escape sequence (octal)"
+printf '%b' '\033' | xxd
+
+echo 
+echo "bash builtin escape secuence: \e"
+printf '\e' | xxd
+
+echo 
+echo "print bold string"
+printf '\e[1mSomeString\n' 
+echo "The bold sequence not closed"
+echo 
+
+echo "Closing bold sequence"
+printf '\e[1mSomeString\e[0m\n' 
+printf '%s\n' "This will not be bold"
+
+echo "FOREGROUND 30-39"
+echo "Yellow foreground"
+printf '\e[33mYellow Submarine\e[0m\n'
+
+echo
+echo "escape character \e as variable"
+echo "the ANSI-C quoting has to be used"
+esc=$'\e'
+printf "$esc[1mSomeBoldString$esc[0m\n"
+
+echo "setting the colour to black"
+printf '\e[30m Colour \e[0m\n'
+
+echo "setting the colour to red"
+printf '\e[31m Colour \e[0m\n'
+
+echo "BACKGROUND 40-49"
+printf '\e[41m Red Wedding \e[0m\n'
+
+printf '\e[42m The Hulk \e[0m\n'
+
+echo "256 colour lookup"
+printf '\e[38;5;1m Selected foreground colour \e[0m\n'
+printf '\e[38;5;200m Selected foreground colour \e[0m\n'

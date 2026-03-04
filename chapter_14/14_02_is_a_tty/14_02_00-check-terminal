@@ -5,7 +5,9 @@ if [[ -t 1 ]]; then
 	echo stdout is a tty
 	tput sgr0
 else
+	tput setaf 1
 	echo stdout is not a tty
+	tput sgr0
 fi
 
 # executing the script with ./14_02_00-check-terminal - is a tty

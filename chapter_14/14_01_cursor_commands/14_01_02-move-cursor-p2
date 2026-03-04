@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# action plan
+# save cursor position
+# jump somewhere
+# print something
+# restore cursor position
+
+
+printf '\e7'
+printf '\e[30;20H'
+printf '%s' "Hello , nice try"
+printf '\e8'

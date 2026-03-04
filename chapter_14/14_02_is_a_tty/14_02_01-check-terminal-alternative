@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+if [[ -t 1 ]]; then
+	tty_check=$'\e[1m\e[31m'
+else
+	tty_check=''
+fi
+
+echo "$tty_check It Worked"

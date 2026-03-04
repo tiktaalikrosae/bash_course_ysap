@@ -4,4 +4,5 @@ for i in {0..255}; do
 	printf '\e[38;5;%dmColor %d\e[0m\n' "$i" "$i"
 done
 
+echo "This is an RGB true color example:"
 printf '\e[38;2;%d;%d;%dmColor LOL\e[0m\n' 255 254 0

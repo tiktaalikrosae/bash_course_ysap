@@ -4,5 +4,5 @@ name=$1
 
 while true; do
 	sleep 3
-	echo "[client $name] hello" > pipe
+	echo "[client $name] hello" > new_pipe
 done

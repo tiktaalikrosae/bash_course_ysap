@@ -136,3 +136,13 @@ Command:
 ## Chapter 14_02_is_a_tty
 	ls --color=always | cat
 		# check --color flag
+
+<!History Expansion in Bash>
+
+	Common history expnasions	
+		!!	Entire previous command
+		!$	Last argument of the previous command
+		!*	All arguments of the previous command
+		!:1	The first argument of the previous command
+		!:2	The second argument
+		!^	First argzment(alias for !:1)
