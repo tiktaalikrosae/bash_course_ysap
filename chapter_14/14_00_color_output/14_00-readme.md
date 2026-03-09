@@ -55,8 +55,95 @@
                     Third:
                         1   - red
 
+# tput command
+    ## Definition
+        'tput' is a command that queries terminal capability database(termininfo) to control terminal features
+            like colors, cursor movement, and text attributes.
+        'tput' is preffered over raw ANSI escape codes because it adapts to the capabilities of the current terminal
+            ($TERM)
+
+    ## Basic Syntax
+        tput <capability>
+    ## Check terminal capabilities
+        $ infocmp
+    ## Examples
+        tput bold
+        echo "bold text"
+    ## Common tput cheat sheet
+        
+        ### Reset / attributes 
+        tput sgr0   reset all attributes
+        tput bold   bold text
+        tput dim    dim text
+        tput smul   underline start
+        tput rmul   underline end
+        tput rev    reverse video
+        tput invis  invisible text 
+        tput blink  blinking text
+        
+        ### Foreground colors
+        tput setaf 0    black
+        tput setaf 1    red
+        tput setaf 2    green 
+        tput setaf 3    yellow 
+        tput setaf 4    blue 
+        tput setaf 5    magenta 
+        tput setaf 6    cyan  
+        tput setaf 7    white 
+
+        ### Background colors
+        tput setab 0    black
+        tput setab 1    red
+        tput setab 2    green
+        tput setab 3    yellow
+        tput setab 4    blue
+        tput setab 5    magenta
+        tput setab 6    cyan
+        tput setab 7    white
+
+        ### Cursor control
+        tput clear      clear screen
+        tput home       move cursor to top-left
+        tput cup r c    move cursor to row / column
+        tput sc         save cursor position
+        tput rc         restore cursor position
+        tput civis      hide cursor
+        tput cnom       show cursor
+
+        ## Screen / Terminal info
+        tput cols       number of columns
+        tput lines      number of rows
+        tput longname   terminal description
+
+        ### Deleting / editing
+        tput el     clear to the end of line
+        tput ed     clear to the end of screen
+        tput dl1    delete one line
+        tput il1    insert one line
+
+   ## Useful scripting pattern
+        ```bash
+        bold=$(tput bold)
+        red=$(tput setaf 1)
+        green=$(tput setaf 2)
+        reset=$(tput sgr0) 
+    
+        echo "${green}SUCCESS{reset}"
+        echo "{red}ERROR{reset}"
+        ```
+   ## Quick reference block
+        tput bold       # bold
+        tput sgr0       # reset
+        tput setaf N    # foreground color
+        tput setab N    # background color
+        tput clear      # clear screen
+        tput cup r c    # move cursor
+        tput cols       # terminal width
+        tput lines      # terminal height
 # Resources
     ## Ascii Table:
             https://www.ascii-code.com/
     ## ANSI Escape Sequence Cheat Sheet:
             https://gist.github.com/ConnerWill/d4b6c776b509add763e17f9f113fd25b 
+    ## tput command
+            https://www.linuxcommand.org/lc3_adv_tput.php

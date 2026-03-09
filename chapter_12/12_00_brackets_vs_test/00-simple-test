@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-if test -f foo.jpg; then
-	echo foo.jpg exists
-else
-	echo foo.jpg could not be found
-fi
-
-
