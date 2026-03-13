@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-libdirs=../../lib
-
-. -p "$libdirs" greetings_00 || exit 1
-
-greet dave
-greet john 
-greet buddy
