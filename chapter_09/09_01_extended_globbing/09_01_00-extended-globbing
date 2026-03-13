@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+set +H			# history expansion (set -H not used in scripts introducing risks, check the notes, use it in your terminal)
+shopt -s extglob 	# extended globbing pattern
+
+path=${1:-../section_00_basic_globbing/files}
+
+echo "check for anything except some pattern"
+echo "syntax: ls -1 \$path/!(*.txt)"
+ls -1 $path/!(*.txt)
+
+
+echo
+echo "check for pattern, zero or more times"
+echo "syntax: ls -1 \$path/*(foo|bar).txt"
+ls -1 $path/*(foo|bar).txt
+
+echo
+echo "check for pattern, one or more times"
+echo "syntax: ls -1 \$path/+(foo|bar)"
+ls -1 $path/+(foo|bar).txt
+
+echo
+echo "check for pattern, exactly"
+echo "syntax: ls -1 \$path/@(foo|bar).txt"
+ls -1 $path/@(foo|bar).txt
+
+echo
+echo "check for pattern, exactly with pattern matching"
+echo "syntax: ls -1 \$path/@(foo|ba?)"
+ls -1 $path/@(foo|ba?).txt

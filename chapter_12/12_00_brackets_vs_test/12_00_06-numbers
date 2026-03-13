@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+a=9
+b=10
+
+if [[ $b > $a ]]; then
+	echo "$b is greater than $a"
+else
+	echo "uh oh"
+fi
+
+
+# this will not work in a "numerical comprarisson" way
+# the check will be a string check and 9 sorts after 1 (in 10)
+
+echo "the way this comparisson will work is using -gt (greater than)"
+if [[ $b -gt $a ]]; then
+	echo "$b is greater than $a"
+else
+	echo "uh oh"
+fi

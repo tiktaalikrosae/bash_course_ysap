@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+my_func () {
+	echo "YSAP"
+	return 300
+}
+
+var=$(uname)
+code=$?
+
+echo "output=$var, code=$code"
+
+var_func=$(my_func)
+code_func=$?
+
+echo -e "\nfunction call output=$var_func, function call exit code=$code_func"

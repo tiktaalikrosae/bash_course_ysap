@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+echo 
+echo "printf example with integers"
+printf '%d\n' 55
+
+echo 
+echo "printf example with integers and padding"
+printf '<%10d>\n' 55
+
+echo 
+echo "printf example with integers and padding"
+printf '<%010d>\n' 55
+
+echo 
+echo "printf example with integers error catching"
+printf '<%05d>\n' hello
+
+echo 
+echo "printf with octal params"
+printf '%d\n' 06
+printf '%d\n' 07
+printf '%d\n' 08 	# invalid octal param
+printf '%d\n' 010
+
+echo 
+echo "printf with hexadecimal params"
+printf '%d\n' 0x0a

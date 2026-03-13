@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+echo "Ex1: piping output into a process"
+i=0
+cat /usr/share/dict/words | while read -r word; do
+	echo "$word"
+	((i++))
+done 
+echo "found $i words" 
+echo "the while loop will run in a subshell so the i will be 1 in the end"
+
+
+echo "Ex2: Process substitution"
+i=0
+while read -r word; do
+	echo "$word"
+	((i++))
+done < <(grep d /usr/share/dict/words)
+
+echo "found $i words" 
+
+# this is a file " <(grep d /usr/share/dict/words)"
+# to check how this works do an "echo <(uname)"
+# the output will be a file like /dev/fd/63
+# so you need to cat it, like cat -f <(uname)

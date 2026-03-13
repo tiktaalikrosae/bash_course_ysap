@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+
+echo "substitution using 'command' does not work"
+first_thing='whoami'
+echo "the first_thing is $first_thing"
+echo -e "\n"
+
+echo "substitution using \`command\` does work"
+second_thing='whoami'
+echo "the second_thing is $second_thing"
+echo -e "\n"
+
+echo "nesting gravescratch marks is problematic"
+whoami
+echo `whoami`
+echo `echo `whoami`` 
+echo -e "\n"
+
+echo "you need to escape the scratches"
+echo `echo \`whoami\`` # this can be very problematic when trying to nest multiple commands 
+echo -e "\n"
+
+echo "the dollar-parens solution"
+echo $(whoami)
+echo $(echo $(whoami))
+echo -e "\n"
+
+echo "quoting your expansion is also easier, not particularly nice but easy"
+echo "$(whoami)"
+echo "$(echo "$(whoami)")"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+. ../../lib/greetings_01 || exit 1
+
+name='buddy'
+
+echo "before name = $name"
+#( greet dave | tr a o ) | nl 		# will run in a subshell
+{ greet dave; } 			# will run in your current shell
+#{ greet dave | tr a o; } | nl 		# this will still run in a subshell because of the "|"
+echo "after name = $name"
