@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-
-arr=( {foo,bar,baz}.{txt,jpeg} )
-path="../.."
-
-for item in "${arr[@]}";do
-	touch "$path/$item"
-done

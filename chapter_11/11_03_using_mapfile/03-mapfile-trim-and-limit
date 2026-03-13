@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-mapfile -t -n 2 foo_array < data.txt
-
-printf '<%s>\n' "${foo_array[@]}"

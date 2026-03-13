@@ -71,3 +71,6 @@
 
 	how can you log into the supervisor of a machine?
 		zadm list | grep void
+
+	
+	09_02	Update Readme with course notes
