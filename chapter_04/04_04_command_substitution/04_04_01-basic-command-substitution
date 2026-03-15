@@ -7,7 +7,7 @@ echo "the first_thing is $first_thing"
 echo -e "\n"
 
 echo "substitution using \`command\` does work"
-second_thing='whoami'
+second_thing=`whoami`
 echo "the second_thing is $second_thing"
 echo -e "\n"
 

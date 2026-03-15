@@ -25,6 +25,7 @@
 
 --------------------------------------------------------------------------------------------------------------------
 # chapter 4
+mini_program
 --------------------------------------------------------------------------------------------------------------------
 ## 04_00 case statements
 ## 04_01 indexed arrays
@@ -35,64 +36,76 @@
 ## 04_06 process substitution 
 ## 04_07 chapter recap
 --------------------------------------------------------------------------------------------------------------------
-
-# Chapter 04
-	## 04_00 - case statements
-		### (s) 00-case
+	## 04_00_case_statements
+		### (s) 04_00_00-case
 			#### basic case statement
 			#### engolfing foorloop 
-		### (s) 01-case
+		### (s) 04_00_01-case
 			#### basic case statement
-		### (s) 01-simple
+		### (s) 04_00_02-simple
 			#### case statement match logic
 			#### match first and exit - default
-		### (s) 02-always-fallthrough
+		### (s) 04_00_03-always-fallthrough
 			#### case statement with ;&
 			#### after the first match, will "match" everything following
-		### (s) 03-try-again
+		### (s) 04_00_04-try-agaian
 			#### case statement with ;;&
 			#### after the first match, will search for next "match"
-	## 04_01 - indexed arrays
-		### (s) indexed-arrays
+	
+	## 04_01_indexed_arrays
+		### (s) 04_01_00-copy-array
 			#### indexed arrays in bash
-		### (s) indexed-arrays-elements
+		### (s) 04_01_01-indexed-arrays
 			#### elements of an array as a string
 			#### elements of the array iterated
 			#### why quoting the array var expansion is important
 			#### explicit array declaration
-		### (s) copy-array
+		### (s) 04_01_02-indexed-arrays-elements
 			#### syntax for copying an array into an array
-	## 04_02 - associative arrays 
-		### (s) associative-arrays
+			
+	## 04_02_associative_arrays 
+		### (s) 04_02_00-associative-arrays
 			#### associative array declaration
 			#### indexing array
 			#### iterating over the array values
 			#### iterating over the array keys
-	## 04_03 - IFS 
-		### (s) ifs_copy-array
+	
+	## 04_03_ifs_variable
+		### (s) 04_03_00-ifs_copy-array
 			#### using IFS
 			#### using IFS in a subshell
-	## 04_04 - command substitusion
-		### (s) mini_program
-			#### command substitution (runs in a subshell)
-			#### direct function call (same shell / current scope)
-			#### alternative command substitution (with local scope modif)
-	## 04_05 - command substitusion
-		### (s) arithmetic-expression
+	
+	## 04_04_command_substitusion
+		### (s) 04_04_00-mini_program
+			#### command substitution 
+				##### in a subshell
+				##### current shell / current scope
+				##### alternative with current scope
+		### (s) 04_04_01-basic-command-substitution
+			#### command substitution using
+				##### single quotes 'command'
+				##### gravescratch marks `command`
+				##### dollar-parens 
+		### (s) 04_04-readme.md
+			### command substitution definition 
+	
+	## 04_05_arithmetic_expression
+		### (s) 04_05_00-arithmetic-expression
 			#### arithmetic expansion
 			#### integer arithmetic using literals and variables
 			#### arithmetic command syntax
 			#### operators (pre-increment i++, compound assignment *=, bitwise shift << or >>)
 			#### ternary conditional operator (condition ? a : b)
-		### (s) arithmetic-gotchas
+		### (s) 04_05_01-arithmetic-gotchas
 			#### zero = failure , non-zero = success
 			#### modulo arithmetic in conditionals
 			#### set -e and arithmetic pitfalls
-		### (s) arithmetic-base
+		### (s) 04_05_02-arithmetic-base
 			#### leading zeros, base issues 
 			#### invalid octal errors
 			#### explicit base forcing
-	## 04_06 - process substitution 
+	
+	## 04_06_process_substitution 
 		### (s) process-substitution_not_recommend
 			#### command substitution and word spliting
 			#### quoted vs unquoted variable expansion
@@ -103,7 +116,8 @@
 		### (s) process-substitution
 			#### piping output into a process
 			#### process substitution syntax (< <(...))
-	## 04_07 - chapter recap
+	
+	## 04_07_chapter_recap
 		### (s) 00-cmds-and-math
 			#### simple command substitution
 			#### simple arithmetic expansion
