@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-words=$(grep d /usr/share/dict/words)
+words=$(grep 'zyga' /usr/share/dict/words)
+#words=$(grep d /usr/share/dict/words)
 
 #this syntax works but unqouted variables, not recommended
 i=0

@@ -106,22 +106,26 @@ mini_program
 			#### explicit base forcing
 	
 	## 04_06_process_substitution 
-		### (s) process-substitution_not_recommend
+		### (s) 04_06_00-process-substitution
 			#### command substitution and word spliting
 			#### quoted vs unquoted variable expansion
-		### (s) process-substitution_here_string
+			#### piping output into a process
+			#### process substitution syntax (< <(...))
+		### (s) 04_06_01-process-substitution-here-string
 			#### while read -r for line-safe loops
 			#### here string input (<<<)
 			#### whitespace safe iteration
-		### (s) process-substitution
-			#### piping output into a process
-			#### process substitution syntax (< <(...))
+		### (s) 04_06_02-process-substitution-not-recommend
+			#### quoted vs unquoted variable expansion
+			#### why this syntax is NOT Recommended
+		### (r) 04_06-readme.md
+			#### Word Splitting and Quoting in Bash
 	
 	## 04_07_chapter_recap
-		### (s) 00-cmds-and-math
+		### (s) 04_07_00-cmds-and-math
 			#### simple command substitution
 			#### simple arithmetic expansion
-		#### (s) 02-recap-chapter-4
+		#### (s) 04_07_01-chapter-recap
 			#### positional params and $@
 			#### arrays
 				##### ${#array[@]} - number of elements in array
