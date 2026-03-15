@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+prefix=$(basename $(pwd) | awk -F _ '{printf $1 FS $2}')
+i=0
+
+for file in 00-* ; do
+	echo $file
+	mv -- "$file" "$prefix"_0"$i"-"$file"
+	((i++))
+done
