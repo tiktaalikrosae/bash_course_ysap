@@ -605,3 +605,31 @@
 		#### check if TTY with tput
 	### (s) 14_02_01-check-terminal-alternative
 		#### check if TTY with ANSI escape codes
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 15
+--------------------------------------------------------------------------------------------------------------------
+## 15.00 PS1 Variable 
+## 15.01 Customizing Bash
+## 15.02 
+--------------------------------------------------------------------------------------------------------------------
+
+## 15.00 PS1 Variable 
+	### (r) 15_00-customize-ps1.md
+		### setup environment
+			#### LSCOLORS
+			#### shell options
+			#### aliases
+	### (r) 15_00-readme.md
+		### Bash History Expansion
+		### PS1 Variable
+			#### Definition
+			#### Default Values
+			#### Color Codes Wrappers
+	
+	
+## 15.01 Customizing Bash
+	### 15_01-readme.md
+		#### using command OR \
+			##### avoiding aliases

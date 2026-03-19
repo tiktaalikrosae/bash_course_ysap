@@ -78,3 +78,23 @@
             \h - hostname
             \w - current working dir
             \$ - displays # if you are root or $ otherwise
+
+    ## Color Codes Wrappers '\[' '\]'
+        These are non-printing character wrappers
+        They are critical for correct prompt rendering when your prompt includes colors or formatting
+
+        Bash needs to calculate the visible length of your prompt to handle:
+            line wrapping 
+            cursor positioning
+            backspacing
+        The ANSI escape sequences (used for colors) are non-printing - they don't take up space on screen,
+        but they do exist as characters in the string
+        Without you can get behaviour like 
+            cursor jumping
+            broken wrapping
+            editing glitches
+        Example:
+            PS1="\[\e[31m\]\u@\h:\w\$\[\e[0m\]"
+                \[\e[31m\] - start red color (non-printing)
+                u@\h:\w\$ - visible prompt content
+                \[\e[0m\] - reset color
