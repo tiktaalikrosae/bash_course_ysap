@@ -236,6 +236,8 @@
 			#### use "-n" flag for syntax (s)s
 		### (s) 06_00_02-undefined
 			#### use "-u" flag to (s) unset variables 
+		### (r) 06_00_bash_arguments-readme.md
+			#### -- Argument delimiter cheat sheet
 	## 06.01 Pipe Status 
 	
 	## 06.02 Timing Commands 
@@ -612,7 +614,7 @@
 --------------------------------------------------------------------------------------------------------------------
 ## 15.00 PS1 Variable 
 ## 15.01 Customizing Bash
-## 15.02 
+## 15.02 Readline Shortcuts 
 --------------------------------------------------------------------------------------------------------------------
 
 ## 15.00 PS1 Variable 
@@ -633,3 +635,53 @@
 	### 15_01-readme.md
 		#### using command OR \
 			##### avoiding aliases
+
+## 15.02 Readline Shortcuts 
+	### 15_02_readline.md
+		#### basic readline command shortcuts
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 16
+--------------------------------------------------------------------------------------------------------------------
+## 16.00 Pitfall: ls 
+## 16.01 Aliases with Arguments
+## 16.02 
+--------------------------------------------------------------------------------------------------------------------
+
+## 16.00 Pitfall: ls 
+	## 16_00_00-bad
+		### creating a list of files using ls or find, wrong as:
+			#### whitespaces in filename 
+			#### glob characters in the filename 
+	## 16_00_01-good
+		### the right way of iterating over files 
+
+## 16.01 Aliases with Arguments
+	## 16_01_00-aliases-gotchas
+		### no arguments in aliases
+		### you need a function 
+## 16.02 Pitfall string length
+	## (r) 16_02_00-readme.md
+		### wc vs ${#string}
+		### both count escape codes
+	## (s) 16_02_00-string-length
+		### string length pitfall example	
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 17
+--------------------------------------------------------------------------------------------------------------------
+## 17.00 Fork Bomb
+--------------------------------------------------------------------------------------------------------------------
+
+
+## 17.00 Fork Bomb
+	### (s) 17_00_00-step-bomb (DO NOT EXECUTE)
+		#### infinite recursive loop
+	### (s) 17_00_01-unminify-bomb
+		#### finite recursive loop
+		#### test in 3 steps & 7 iterations
+	### (r) 17_00_00_forkbomb-readme.md
+		#### how the recursive bomb works
+		#### how to add a safe kill switch
+		#### iteration tree 

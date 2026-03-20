@@ -7,6 +7,12 @@
             - control colors
             - cursor movement 
             - screen behavior 
+    
+    ## Syntax
+        echo $'...'
+        OR
+        printf "..."
+
 
         An ANSI escape sequence 
             - General form: ESC [ parameters final-leter
@@ -54,7 +60,13 @@
                         2   - RGB - true colour   (red;green;blue) 
                     Third:
                         1   - red
+        ## Examples:
+            echo $'\e[33mHello World\e[0m'
+                \e  ESC
+                \n  newline
+                \t  tab            
 
+            printf "\033[33mHello World\033[0m\n"
 # tput command
     ## Definition
         'tput' is a command that queries terminal capability database(termininfo) to control terminal features

@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
 
-bomb() { 
-	local num=$1
-	local name=$2
+:(){ :|:& }; :
 
-	echo "$num $name is running" >&2
+# this is a recursive function , calling itself and placing itself int he background for infinity
+# it is equivalent to 
 
-	if ((num == 2)); then
-		return o
-	fi
-
-	((num++))
-
-	bomb "$num" left | bomb "$num" right & 
+my-func(){ 
+	my-func | my-func& 
 }
 
-bomb 0 init
+my-func
