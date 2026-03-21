@@ -1,4 +1,3 @@
-
 # Parameter expansion with %, %%, # and ##
 
 ## General forms
