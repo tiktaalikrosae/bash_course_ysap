@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# wrong syntax, does not work in a script 
+#alias greet='echo hello $1 nice to meet you'
+#greet mada
+
+greet() {
+	echo "hello $1 nice to meet you";
+}
+
+greet $1

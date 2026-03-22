@@ -1,0 +1,148 @@
+### Commands which I found interesting
+
+Command:
+
+	help <command>
+		the "manpage" for shell builtin commands (alias, alloc, bg, bind, type etc)
+
+	compgen -b
+		this command will list all the bash builtin commands
+
+	tr 
+		translate command , very useful
+		Example: 
+			echo $PATH | tr : "\n" 
+				this comand will translate every ":" into a "newline" 
+	bash -n <script>
+		this is a syntax checker in bash
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 03
+--------------------------------------------------------------------------------------------------------------------
+
+	read -r
+		reads the user input un-modified 
+		this means raw input
+		backslash escaping is disabled
+
+	<the newline character>
+	echo hello | xxd
+		00000000: 6865 6c6c 6f0a                           hello.
+		0a - decimal 10, the newline character
+
+	./some_script > file.txt
+		this will output to file.txt
+	./some_script < file.txt
+		this will take as input file.txt
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 04
+--------------------------------------------------------------------------------------------------------------------
+
+	<count lines with grep>
+	grep -c 
+
+	<command substitution>
+	echo $(uname)
+	Darwin
+		the output can be something like Darwin (on Mac)
+
+	<process substitution>
+	echo <(uname)
+	/dev/fd/63
+		the output is a file descriptor	
+		so in order to read we net to cat it for example
+	cat <(uname)
+	Darwin
+		OR less it 
+	less -f <(uname)
+	Darwin
+	
+	Data flow:
+	uname (stdout)
+	|
+	pipe
+	|
+	/dev/fd/63 -> cat / less / any command that opens the file
+	
+	cat <(uname)
+		uname - writes
+		cat - reads
+		/dev/fd/63 is just the bridge between them
+	
+	cut 
+		extract field
+		Examples:
+			cut -d: -f1 /etc/passwd
+				extracts first field, delimiter ":"
+			cut -d: -f1-3 file
+				extracts fields 1-3
+			cut -c1-5 file
+				select chars, 1-5
+		        cut -d: -f2 -s file
+				skip unmatched lines	
+	tr
+		transform or delete characters
+		Examples:
+			tr 'a-z' 'A-Z' <string>
+				Uppercase text
+			tr -d '0-9' <string>
+				Remove digits
+			tr -d '[:space:]' <string>
+				Remove spaces
+			tr -s ' ' <string>
+				Collapse spaces
+					Example: 
+					$ echo "some random    string    with spaces" | tr -s ' '
+					some random string with spaces
+					tr -s ' ' < input.txt > output.txt
+					OR
+					cat input.txt | tr -s ' '
+			tr -s '\n' 
+				Collapse blank lines
+			tr '[:lower:]' '[:upper:]' 
+				Case convert
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 05
+--------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------
+## section 00 CUT and TR 
+## section 01 SED, AWK, & GREP
+--------------------------------------------------------------------------------------------------------------------
+	
+	sed
+		stream editor for filtering and transforming text
+
+	Examples: 
+		given the following input string "ubuntu:/bin/bash"
+		OR
+			$ cat /etc/passwd/ | grep ubuntu | cut -d : -f 1,7
+
+		we can use sed to TRANSFORM "ubuntu" into "buddy"
+			$ sed 's/ubuntu/buddy/'
+		OR	
+			$ cat /etc/passwd/ | grep ubuntu | cut -d : -f 1,7 | sed -E 's/^ubu.*/buddy/'
+
+		you can even change multiple entries by adding "-e" 
+			$ cat /etc/passwd/ | grep ubuntu | cut -d : -f 1,7 | sed -e 's/^ubu.*$u/buddy/' -e 's/bash/fish'
+
+	!!! Important
+	"/" can be replace by any other character in the sed command
+		$ cat /etc/passwd | grep vagrant | cut -d : -f 1,7 | sed -e 's#/bin#@lin#'	
+
+
+## Chapter 14_02_is_a_tty
+	ls --color=always | cat
+		# check --color flag
+
+<!History Expansion in Bash>
+
+	Common history expnasions	
+		!!	Entire previous command
+		!$	Last argument of the previous command
+		!*	All arguments of the previous command
+		!:1	The first argument of the previous command
+		!:2	The second argument
+		!^	First argzment(alias for !:1)

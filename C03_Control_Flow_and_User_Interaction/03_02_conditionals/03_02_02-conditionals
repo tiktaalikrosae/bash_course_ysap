@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+#if ls; then
+#	echo "ls worked"
+#fi
+
+#if echo hio; then
+#	echo "if statement true"
+#else
+#	echo "if statement is false" 
+#fi
+
+if true; then
+	echo "if statement is true"
+else
+	echo "if statement is false"
+fi

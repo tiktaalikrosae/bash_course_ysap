@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+#a=2
+#b=2
+#
+#if [[ $a == $b ]]; then
+#	echo '$a and $b are the same'
+#		# it works, but no variable expansion
+#	echo "$a and $b are the same"
+#		# this is the way to go, with variable expansion
+#	echo a      and b are the same 
+#		# this is for quick and dirty work, it will not preserve the blanc spaces
+#		# it will not do any variable expansion
+#else
+#	echo 'a and b are different'
+#
+#fi
+#
+#echo -e "take a break \n"
+#c=4
+#d=5
+#
+#if [[ $c != $d ]]; then
+#	echo '$c and $d are not the same'
+#		# it works, but no variable expansion
+#	echo "$c and $d are not the same"
+#		# this is the way to go, with variable expansion
+#	echo c      and d are not the same 
+#		# this is for quick and dirty work, it will not preserve the blanc spaces
+#		# it will not do any variable expansion
+#else
+#	echo 'c and d are different'
+#
+#fi
+
+#while [[ -f file.txt ]]; do
+#	echo "file.txt exists and its a file"
+#	sleep 1
+#done
+#
+#echo 'file is gone'
+
+until [[ -f file.txt ]]; do
+	echo "file.txt does not exist"
+	sleep 1
+done 
+
+echo "file.txt exists and it is a file"

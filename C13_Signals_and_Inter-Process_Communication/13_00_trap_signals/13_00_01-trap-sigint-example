@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+ignore_ctrlC () {
+	echo "Ctrl+C ignored"
+}
+trap ignore_ctrlC SIGINT
+
+while true; do
+	sleep 1
+done
+
+# this script will make Ctrl+C "not work"
+# you will just call the echo when Ctrl+C is executed
+# do not panic, check ps -auxf | grep trap-sigint-example
+# kill <PID>
+#
+# alternative Ctrl+Z (in the background, not running)
+# jobs (to list it)
+# kill %1 (to kill it)

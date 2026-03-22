@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+array=(
+	foo
+	bar
+	baz
+	'hello world'
+)
+
+IFS=hello
+echo "array is ${array[*]}"
+
+(
+	IFS=,
+	echo "array is ${array[*]}"
+	echo "what is ${!array[*]}"
+)
+
+# this is a special notation , this creates a subshell
+# once the script executes the new value of IFS is lost	

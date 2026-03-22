@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+f='test.jpg'
+
+if [ $f == *.jpg ]; then
+	echo "$f is a jpg"
+else
+	echo "$f is not a jpg"
+fi
+
+# be extra careful with '[', in the above example
+# *.jpg will be expanded because we have 2 files (foo.jpg and test.jpg)
+# and the result will be an error - too many arguments
+
+
+echo "proper way to handle the usage of '['"
+
+if [ "$f" == "*.jpg" ]; then
+	echo "$f exists and is a jpg file"
+else
+	echo "$f might not exist or it is not a jpg file"
+fi
+
+echo "not really working as the pattern matching fails"

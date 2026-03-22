@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+number=12
+system=$(uname -a)
+name="Dave"
+
+echo "hello $name (your number is $number)"
+echo "your system is $system"

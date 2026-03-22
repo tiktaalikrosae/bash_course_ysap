@@ -1,0 +1,182 @@
+# Vim Cheat Sheet
+
+Vim is a modal text editor. Understanding its modes and core commands is essential for efficient navigation and editing.
+
+---
+
+	## Modes in Vim
+		
+		| Mode    | Description                          |
+		| ------- | ------------------------------------ |
+		| Normal  | Default mode (navigation & commands) |
+		| Insert  | Insert text                          |
+		| Visual  | Select text                          |
+		| Command | Execute commands (`:`)               |
+		
+		---
+		
+	## Switching Modes
+		
+		```bash
+		i       # insert before cursor
+		a       # insert after cursor
+		o       # new line below
+		O       # new line above
+		
+		Esc     # return to normal mode
+		```
+		
+		---
+		
+	## Basic Movement
+		
+		| Key | Action |
+		| --- | ------ |
+		| `h` | left   |
+		| `j` | down   |
+		| `k` | up     |
+		| `l` | right  |
+		
+		---
+		
+	## Word Navigation
+		
+		| Key | Action        |
+		| --- | ------------- |
+		| `w` | next word     |
+		| `b` | previous word |
+		| `e` | end of word   |
+		
+		---
+		
+	## Line Navigation
+		
+		| Key | Action               |
+		| --- | -------------------- |
+		| `0` | beginning of line    |
+		| `^` | first non-whitespace |
+		| `$` | end of line          |
+		
+		---
+		
+	## File Navigation
+		
+		| Key  | Action         |
+		| ---- | -------------- |
+		| `gg` | go to top      |
+		| `G`  | go to bottom   |
+		| `:n` | go to line `n` |
+		
+		---
+		
+	## Insert Mode Basics
+		
+		```bash
+		i       # insert
+		I       # insert at start of line
+		a       # append
+		A       # append at end of line
+		```
+		
+		---
+		
+	## Deleting Text
+		
+		| Command | Action                |
+		| ------- | --------------------- |
+		| `x`     | delete character      |
+		| `dd`    | delete line           |
+		| `dw`    | delete word           |
+		| `d$`    | delete to end of line |
+		
+		---
+		
+	## Copy & Paste
+		
+		| Command | Action           |
+		| ------- | ---------------- |
+		| `yy`    | yank (copy) line |
+		| `yw`    | yank word        |
+		| `p`     | paste after      |
+		| `P`     | paste before     |
+		
+		---
+		
+	## Undo & Redo
+		
+		```bash
+		u       # undo
+		Ctrl+r  # redo
+		```
+		
+		---
+		
+	## Visual Mode
+		
+		```bash
+		v       # character-wise selection
+		V       # line-wise selection
+		Ctrl+v  # block selection
+		```
+		
+		---
+		
+	## Search
+		
+		```bash
+		/pattern    # search forward
+		?pattern    # search backward
+		n           # next match
+		N           # previous match
+		```
+		
+		---
+		
+	## Replace
+		
+		```bash
+		:%s/old/new/g        # replace all
+		:s/old/new/g         # replace in current line
+		```
+		
+		---
+		
+	## Saving & Quitting
+		
+		```bash
+		:w      # save
+		:q      # quit
+		:wq     # save and quit
+		:q!     # quit without saving
+		```
+		
+		---
+		
+	## Buffers & Files
+		
+		```bash
+		:e file.txt    # open file
+		:bn            # next buffer
+		:bp            # previous buffer
+		```
+		
+		---
+		
+	## Useful Shortcuts
+		
+		```bash
+		.       # repeat last command
+		*       # search word under cursor
+		```
+		
+		---
+		
+	## Key Takeaways
+		
+		* Vim is modal -> switching modes is fundamental
+		* Normal mode is for navigation and commands
+		* Insert mode is for typing
+		* Commands can be combined for powerful editing
+		* Practice improves speed and efficiency
+	
+	## Resource: vimtutor

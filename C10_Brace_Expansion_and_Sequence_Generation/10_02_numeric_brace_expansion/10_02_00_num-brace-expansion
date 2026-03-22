@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+echo "the \",\" in brace will break the elements it separates"
+echo {1,2}
+
+echo
+echo "the \"..\" in brace will expand to a range (!only for numbers)"
+echo {1..6}
+
+echo
+echo "bash v4+ supports the format {a..b..i}"
+echo "expands to a range , a to b skipping by i"
+echo {1..100..5}
+
+echo
+for i in {1..10}; do
+	echo "$i"
+done
+
+echo
+for i in {1..10} foo bar {3..5} baz; do
+	echo "$i"
+done
+
+echo
+for i in {1..10..3}; do
+	echo $i
+done
+
+echo 
+echo "curly range expansion does not support variables usage"
+echo "alternative to seq command, fc-style for loop"
+
+max=4
+for ((i=0; i<=max; i++)); do
+	echo "$i"
+done
+
+echo
+for ((i=0; i<=max; i+=2)); do
+	echo "$i"
+done

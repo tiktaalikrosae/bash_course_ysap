@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+cleanup () {
+	echo cleanup function running
+}
+
+trap cleanup exit
+		# the cleanup function will run at the end
+		# because we trap it to the exit signal
+
+echo script starting
+echo ...
+echo script done

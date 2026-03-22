@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+
+tput setaf 1; echo hi 
+tput setaf 1 | xxd
+
+echo 
+echo "how clear command works"
+
+# check with clear | xxd
+
+printf '\e[3J\eH\e[2J'
+# check gist.github.com

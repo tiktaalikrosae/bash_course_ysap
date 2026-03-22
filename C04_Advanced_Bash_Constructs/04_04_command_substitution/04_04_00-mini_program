@@ -1,0 +1,21 @@
+#! /usr/bin/env bash
+
+i=5
+my-func() {
+	i=6
+	echo hi
+}
+
+#echo "command substitution with function called in a subshell, does not modify the var local scope"
+#thing=$(my-func)
+#echo "thing is $thing"
+#echo "i is $i"
+#
+#echo -e "\nno subshell, modifies the local scope of a variable"
+#my-func
+#echo -e "\ni is $i"
+
+echo -e "\nalternative syntax for command substitution, with local scope var modification"
+echo -e "\nwe still capture stdout of my-func, but runs in the main shell"
+thing=${ my-func; }
+echo "i is now $i"

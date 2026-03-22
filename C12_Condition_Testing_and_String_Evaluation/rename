@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+anchor=$(basename $(pwd) | awk -F _ '{print $2}')
+
+for old in section*; do
+	new=${old/#section/$anchor}
+	mv -- "$old" "$new"
+done
+

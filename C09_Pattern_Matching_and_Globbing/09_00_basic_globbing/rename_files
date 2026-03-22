@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+anchor=$(basename $(pwd) | awk -F _ '{printf $1 FS $2}')
+
+echo "$anchor"
+
+
