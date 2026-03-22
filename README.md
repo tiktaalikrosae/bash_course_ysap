@@ -1,5 +1,4 @@
 # Based on @yousuckatprogramming's "The Complete Bash Scripting Course" 
-
 This repository contains my personal notes, exercises, and follow-along scripts from @YSAP's bash scripting course.  
 
 I used this repository to practice Bash concepts, experiment with scripts, and document key takeaways. 
@@ -10,7 +9,9 @@ If you find it helpful, consider subscribing and showing some love.
 
 Feel free to browse, clone, or use the scripts as a reference for your own Bash learning journey.
 
-# Main resource:
+# Table of Content
+Check the index file in the root of this repository
 
+# Main resource:
 [Complete Bash Scripting Course] (https://course.ysap.sh/)
 
