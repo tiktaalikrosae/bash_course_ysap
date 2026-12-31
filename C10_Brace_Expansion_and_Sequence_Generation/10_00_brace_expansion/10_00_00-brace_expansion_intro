@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 echo "un-quoted curlies \"{}\" expand , see bellow"
-echo {hello, world, foo, bar, baz}
-printf '%s\n' {hello, foo, bar, baz}
+echo {hello,world,foo,bar,baz}
+printf '%s\n' {hello,foo,bar,baz}
 
 echo 
-echo "quoted curlies \"{}\" expand , see bellow"
+echo "quoted braces do not expand"
 printf '%s\n' "{hello, foo, bar, baz}"
 
 echo "expansion example with variable"

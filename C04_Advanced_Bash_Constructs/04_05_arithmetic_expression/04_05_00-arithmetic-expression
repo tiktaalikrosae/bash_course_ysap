@@ -15,7 +15,8 @@ echo -e "\nadding strings does not work"
 c=hello
 d=goodbye
 echo $(( $c + $d ))
-# if the arithmetic expression can not parse it, it ends up being treated as a zero
+# hello and goodbye are unset variable names, so they evaluate to zero here.
+# Malformed expressions are errors, not automatic zero values.
 
 echo -e "\ndifferent syntax for a sum of integers"
 e=4
@@ -40,7 +41,7 @@ echo "2^1 shifted two times to the left is 2^3: $new_l"
 
 echo -e "\nbitwise operator - shift to the right"
 new_l=$(( new_l>>2 ))
-echo "2^3 shifted two times to the left is 2^1: $new_l"
+echo "2^3 shifted two times to the right is 2^1: $new_l"
 
 echo -e "\n we can do ternary operations"
 m=4

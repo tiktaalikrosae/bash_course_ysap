@@ -2,21 +2,23 @@
 
 shopt -s globstar
 
-path=../../files
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+path="$script_dir/../../files"
 
 echo "let us check the difference between brace expansion and globbing"
 echo "check path content"
-ls -1 $path
+ls -1 "$path"
 
 echo
 echo "brace expansion example, some files (.mov) do not exist in path"
-printf '<%s>\n' $path/{foo,bar,baz}.{txt,jpg,mov}
+printf '<%s>\n' "$path"/{foo,bar,baz}.{txt,jpg,mov}
 
 echo
 echo "globbing & wildcards will look in the file system"
-printf '<%s>\n' $path/*
+printf '<%s>\n' "$path"/*
 
 echo
 echo "brace expansion and globbing & wildcards "
 echo "keep in mind .mov does not exist in the provided path"
-ls -1 $path/*.{jpg,mov}
+echo 'Unmatched .mov patterns remain literal unless nullglob is enabled'
+printf '<%s>\n' "$path"/*.{jpg,mov}

@@ -13,16 +13,16 @@ printf "%s\n" "$mess"
 printf '%s   %s\n' hello world
 
 echo
-echo "printf with left-justified padding"
+echo "printf with right-justified padding"
 printf '%10s %10s\n' hello world
 
 echo
-echo "printf with right-justified padding"
+echo "printf with left-justified padding"
 printf '%-10s %-10s\n' a b
 
 
 echo
-echo "printf with right-justified padding better visual"
+echo "printf with left-justified padding better visual"
 printf '<%-10s> <%-10s>\n' a b
 
 echo
@@ -32,4 +32,3 @@ printf '<%*s>\n' 10 b
 echo
 echo "printf with padding(right) given as argument"
 printf '<%-*s>\n' 10 b
-

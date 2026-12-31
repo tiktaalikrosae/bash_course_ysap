@@ -2,11 +2,13 @@
 
 if [[ -t 1 ]]; then
 	red=$'\e[31m'
+	reset=$'\e[0m'
 else
 	red=''
+	reset=''
 fi
 
-echo "$red it worked"
+printf '%s it worked%s\n' "$red" "$reset"
 # executing the script with ./14_02_00-check-terminal - is a tty
 # ./14_02_00-check-terminal | cat - is not a tty
 # ./14_02_00-check-terminal | less - is not a tty

@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-:(){ :|:& }; :
-
-# this is a recursive function , calling itself and placing itself int he background for infinity
-# it is equivalent to 
-
-my-func(){ 
-	my-func | my-func& 
-}
-
-my-func
+echo 'An unbounded recursive process tree can exhaust system resources.'
+echo 'This lesson intentionally does not create processes or execute a fork bomb.'
+echo 'Use the companion script to print a finite tree without spawning children.'

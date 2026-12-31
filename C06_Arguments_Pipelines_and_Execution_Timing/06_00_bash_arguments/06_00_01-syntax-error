@@ -1,4 +1,6 @@
-#!/usr/bin/env/bash
+#!/usr/bin/env bash
+
+# Intentionally invalid: bash -n reports the misspelled closing keyword below.
 
 echo hello
 

@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 name='mada'
 number=12
 system=$(uname)

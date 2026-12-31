@@ -2,8 +2,10 @@
 
 if [[ -t 1 ]]; then
 	tty_check=$'\e[1m\e[31m'
+	reset=$'\e[0m'
 else
 	tty_check=''
+	reset=''
 fi
 
-echo "$tty_check It Worked"
+printf '%s It Worked%s\n' "$tty_check" "$reset"

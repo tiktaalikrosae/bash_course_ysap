@@ -14,7 +14,7 @@ if [[ $input =~ $re_1 ]]; then
 	printf '%s\n' "${BASH_REMATCH[0]}"
 		# BASH_REMATCH[0] is the portion of the string which matched the entire regex
 	printf '%s\n' "${BASH_REMATCH[1]}"
-		# BASH_REMATCH[0] is the first capture group 
+		# BASH_REMATCH[1] is the first capture group.
 else
 	echo no match
 fi

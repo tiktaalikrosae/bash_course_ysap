@@ -3,7 +3,10 @@
 if [[ -n $1 ]]; then
 	name=$1
 else
-	read -p 'Enter your name:  ' name
+	if ! IFS= read -r -p 'Enter your name:  ' name; then
+		echo 'Could not read a name from stdin' >&2
+		exit 1
+	fi
 fi
 
 echo "hello $name"

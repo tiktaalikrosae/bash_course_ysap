@@ -7,18 +7,17 @@ hello(){
 
 goodbye(){
 	local k=$1
-	echo "goodbye mister $1"
+	echo "goodbye mister $k"
 }
 
 if (( $# == 0)); then
-	echo "You need to add parameters for running the script"
+	echo "You need to add parameters for running the script" >&2
 	exit 1
 fi
 
 for name in "$@"; do
 	case "$name" in
-		d*) hello $name;;
-		e*) hello pi $name;;
-		*) goodbye mr $name;;
+		d* | e*) hello "$name";;
+		*) goodbye "$name";;
 	esac
 done

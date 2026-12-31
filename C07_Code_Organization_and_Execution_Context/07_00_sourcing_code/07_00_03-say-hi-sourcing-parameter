@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 
-libdirs=../../lib
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+libdirs="$script_dir/../../lib"
 
-. -p "$libdirs" greetings_00 || exit 1
+if (( BASH_VERSINFO[0] < 5 ||
+      (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 3) )); then
+	echo 'The source -p search-path option requires Bash 5.3+' >&2
+	exit 1
+fi
+. -p "$libdirs" greetings_00 || exit 1
 
-greet dave
-greet john 
-greet buddy
+for name in dave john buddy; do
+	greet "$name"
+done

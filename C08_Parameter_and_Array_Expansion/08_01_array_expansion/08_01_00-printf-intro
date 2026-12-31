@@ -8,12 +8,12 @@ printf '%s\n' "${arr[@]}"
 
 echo
 echo "iterate over the array elements startting at pos \"n\""
-echo "syntax: printf '%s\n' \"\${arr[@]}:n\" "
+echo "syntax: printf '%s\n' \"\${arr[@]:n}\" "
 printf '%s\n' "${arr[@]:2}"
 
 echo
-echo "iterate startting at pos \"n\" until pos \"k\""
-echo "syntax: printf '%s\n' \"\${arr[@]}:n:k\" "
+echo "iterate starting at offset \"n\" for \"k\" elements"
+echo "syntax: printf '%s\n' \"\${arr[@]:n:k}\" "
 printf '%s\n' "${arr[@]:2:4}"
 
 echo

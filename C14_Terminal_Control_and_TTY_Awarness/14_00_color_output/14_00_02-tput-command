@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 tput bold; echo "some string"
+tput sgr0
 
 
 echo "setting the colour to yellow"
 tput setaf 3; echo hi; tput sgr0
-
 

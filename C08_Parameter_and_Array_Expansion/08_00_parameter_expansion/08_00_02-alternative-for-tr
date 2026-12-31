@@ -23,7 +23,14 @@ path=${1:-/home/traian/whereis}
 #echo "${path//[ae]/X}"
 
 echo 
-echo "& sign has to be escaped" 
+echo 'Bash 5.2+: with patsub_replacement enabled, & inserts the matched text'
+if (( BASH_VERSINFO[0] > 5 ||
+      (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] >= 2) )); then
+	shopt -s patsub_replacement
+else
+	echo 'This replacement comparison requires Bash 5.2+' >&2
+	exit 1
+fi
 echo "example without escape, replace a and e with _&_"
 echo "${path//[ae]/_&_}"
 echo 
@@ -43,5 +50,7 @@ echo "${path//[ae]/_\&_}"
 #echo "${path##*/}"
 #echo 
 #
-#echo "alternative to dirname syntax: \"\${path%%*/}\""
-#echo "${path%%*/}"
+echo 'Trim the shortest slash suffix (dirname-like for paths containing a slash)'
+echo "${path%/*}"
+echo 'Trim the longest slash prefix (basename-like without a trailing slash)'
+echo "${path##*/}"

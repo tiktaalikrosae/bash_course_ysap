@@ -1,1 +1,24 @@
-../05-readme.md
+#!/usr/bin/env bash
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+input=${1:-"$script_dir/../simple.csv"}
+if [[ ! -r $input ]]; then
+	echo "Cannot read input: $input" >&2
+	exit 1
+fi
+
+echo 'Print lines 2 through 3 without changing the file'
+sed -n '2,3p' "$input"
+echo 'Replace text using an alternate delimiter'
+sed 's#New York#NY#' "$input"
+echo 'Print the first field using awk'
+awk -F, 'NR > 1 {print $1}' "$input"
+echo 'Select records by a field value'
+awk -F, 'NR > 1 && $2 >= 30 {printf "%s is %s years old\n", $1, $2}' "$input"
+echo 'Match a literal string'
+grep -F -- 'Alice' "$input"
+echo 'Sort before counting adjacent duplicate values'
+awk -F, 'NR > 1 {print $4}' "$input" | sort | uniq -c
+echo 'Count lines, words, and bytes'
+wc "$input"
+echo 'awk -F, handles simple delimited data, not general quoted CSV'

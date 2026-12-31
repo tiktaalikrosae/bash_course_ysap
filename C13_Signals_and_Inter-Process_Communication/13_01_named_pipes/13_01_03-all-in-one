@@ -1,20 +1,50 @@
 #!/usr/bin/env bash
 
-exec {fd}<>pipe
+# A private FIFO avoids overwriting files and gives this script sole ownership.
+work_dir=$(mktemp -d) || exit 1
+clients=()
+cleanup() {
+	local pid
+	for pid in "${clients[@]}"; do
+		if kill -0 "$pid" 2>/dev/null; then
+			kill "$pid"
+		fi
+		wait "$pid" 2>/dev/null
+	done
+	if [[ -n ${fd:-} ]]; then
+		exec {fd}>&-
+	fi
+	if [[ -p $work_dir/pipe ]]; then
+		rm -- "$work_dir/pipe"
+	fi
+	rmdir -- "$work_dir"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+mkfifo "$work_dir/pipe" || exit 1
+# Opening a FIFO read/write is supported on Linux and macOS, not all systems.
+exec {fd}<>"$work_dir/pipe" || exit 1
 
 client() {
 	local name=$1
-
-	while true; do
-		sleep 3
-		echo "[client $name] hello" >&$fd
-	done
+	printf '[client %s] hello\n' "$name" >&"$fd"
 }
 
-client foo &
-client bar &
-client baz &
-
-while read -r -u "$fd" line; do
-	echo "[read line] $line"
+for name in foo bar baz; do
+	client "$name" &
+	clients+=("$!")
 done
+
+for ((i=0; i<3; i++)); do
+	if ! IFS= read -r -t 5 -u "$fd" line; then
+		echo 'Timed out waiting for a FIFO message' >&2
+		exit 1
+	fi
+	printf '[read line] %s\n' "$line"
+done
+for pid in "${clients[@]}"; do
+	wait "$pid" || exit 1
+done
+clients=()

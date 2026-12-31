@@ -1,36 +1,10 @@
-printf'%d\n'10#8
-printf'%b\n''\x61''\x0a'
-printf'%d\n'16#ff
-printf'%d\n''16#ff'
-printf'%d\n'"16#ff"
-printf'%d\n'$((16#ff))
-printf'%x\n'ff
-printf'%x\n'255
-printf'%b\n''\x61''\x0a'|xxd
-printf'%b\n''\x1b'
-printf'%b\n''\x1b'|xxd
-printf'\e'|xxd
-printf'\e[1mBold'
-printf'\e[1mBold\n'
-printf'\e[1mBold\e[0m\n'
-printf'NotBold\e[1mBold\e[0m\n'
-printf'NotBold\e[1mBold\e[0m\n'|xxd
-printf'NotBold\e[33mBold\e[0m\n'|xxd
-printf'NotBold\e[33mBold\e[0m\n'
-esc=$'\e'
-echo"$esc[1mBold$esc"
-curlysap.sh
-tputbold
-tputbold;echohi
-tputreset;
-reset
-tputsetaf3;echohi;tputsgr0
-tputsetaf3;echohi
-tputsetaf3;echohi;
-tputsetaf3;echo"hello";
-tputbold|xxd
-tputbold|xxd
-tputsetaf3;echohi;tputsgr0
-printf'\e[31mColor\e[0m\n'
-printf'\e[32mColor\e[0m\n'
-printf'\e[33mColor\e[0m\n'
+#!/usr/bin/env bash
+
+echo 'Base conversion belongs inside arithmetic expansion'
+printf '%d\n' "$((10#8))" "$((16#ff))"
+printf '%x\n' 255
+echo 'Interpret hexadecimal byte escapes with %b'
+printf '%b' '\x61' '\x0a'
+echo 'Color and bold sequences must be followed by a reset'
+printf '\e[1mBold\e[0m\n'
+printf '\e[33mYellow\e[0m\n'

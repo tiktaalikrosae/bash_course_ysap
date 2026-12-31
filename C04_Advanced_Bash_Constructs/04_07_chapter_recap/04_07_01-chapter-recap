@@ -15,6 +15,10 @@ process-associative() {
 	declare -A unique
 	local item
 	for item in "${arguments[@]}"; do
+		if [[ -z $item ]]; then
+			echo 'Associative array keys must not be empty' >&2
+			return 1
+		fi
 		unique[$item]=1
 	done
 
@@ -28,10 +32,20 @@ process-commands() {
 	local item
 	for item; do
 		echo "running command: $item"
-		"$item" # !this syntaxshould not be used, you can allow potential riscky commands execution
+		case "$item" in
+			pwd | whoami | uname) "$item" || return;;
+			*)
+				echo "Unsupported demonstration command: $item (use pwd, whoami, or uname)" >&2
+				return 1
+				;;
+		esac
 	done
 }
 
+if (( $# == 0 )); then
+	echo 'Usage: script {indexed|associative|commands} [arguments...]' >&2
+	exit 1
+fi
 cmd=$1
 #echo "script called with arguments: $*"
 shift

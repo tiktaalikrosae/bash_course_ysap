@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 
-. ../../lib/greetings_01 || exit 1
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+. "$script_dir/../../lib/greetings_01" || exit 1
 
 name='buddy'
 
 echo "before name = $name"
-#( greet dave | tr a o ) | nl 		# will run in a subshell
+( greet dave )
+echo "after subshell name = $name"
 { greet dave; } 			# will run in your current shell
 #{ greet dave | tr a o; } | nl 		# this will still run in a subshell because of the "|"
 echo "after name = $name"

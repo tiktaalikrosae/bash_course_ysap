@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 
+# Intentionally unset: compare bash script with bash -u script.
+
 foo=1
 bar=2
 
 echo "foo is $foo"
 echo "bar is $bar"
 echo "baz is $baz"
-

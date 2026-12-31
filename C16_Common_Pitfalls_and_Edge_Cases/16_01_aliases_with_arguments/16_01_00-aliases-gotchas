@@ -8,4 +8,4 @@ greet() {
 	echo "hello $1 nice to meet you";
 }
 
-greet $1
+greet "${1:?Supply a name}"

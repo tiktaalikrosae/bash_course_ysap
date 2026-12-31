@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 
-words=$(grep 'zyga' /usr/share/dict/words)
+dictionary=${1:-/usr/share/dict/words}
+if [[ ! -r $dictionary ]]; then
+	echo "Cannot read dictionary: $dictionary (supply a text file as argument)" >&2
+	exit 1
+fi
+words=$(grep 'zyga' "$dictionary")
 #words=$(grep d /usr/share/dict/words)
 
 #this syntax works but unqouted variables, not recommended

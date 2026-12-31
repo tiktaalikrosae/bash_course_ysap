@@ -9,5 +9,5 @@ echo "how clear command works"
 
 # check with clear | xxd
 
-printf '\e[3J\eH\e[2J'
+printf '\e[3J\e[H\e[2J'
 # check gist.github.com

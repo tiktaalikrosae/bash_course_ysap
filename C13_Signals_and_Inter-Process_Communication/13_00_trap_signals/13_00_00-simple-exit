@@ -6,7 +6,7 @@ cleanup () {
 
 trap cleanup exit
 		# the cleanup function will run at the end
-		# because we trap it to the exit signal
+		# EXIT is a Bash event, not a Unix signal.
 
 echo script starting
 echo ...

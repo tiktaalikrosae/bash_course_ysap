@@ -13,13 +13,14 @@
 #echo $(( b ))
 
 
+echo 'Intentional error: a leading zero selects octal, which has no digit 8'
 c=08
 echo "$c"
 echo $(( c ))
 echo "numbers with leading zero are treated as octals"
-echo "the command fails as 8 octal is 010"
+echo "Decimal 8 is written 010 in octal"
 
-echo "octal 8 is 010, check bellow"
+echo "Octal 010 equals decimal 8"
 d=010
 echo "$d"
 echo $(( d ))

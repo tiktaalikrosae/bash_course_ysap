@@ -4,7 +4,7 @@ echo "the \",\" in brace will break the elements it separates"
 echo {1,2}
 
 echo
-echo "the \"..\" in brace will expand to a range (!only for numbers)"
+echo 'Brace ranges support integers and single letters: {1..6} or {a..f}'
 echo {1..6}
 
 echo

@@ -13,12 +13,12 @@ fi
 # and the result will be an error - too many arguments
 
 
-echo "proper way to handle the usage of '['"
+echo "Quoting avoids argument expansion, but '[' still compares literal strings"
 
-if [ "$f" == "*.jpg" ]; then
-	echo "$f exists and is a jpg file"
+if [ "$f" = "*.jpg" ]; then
+	echo "$f equals the literal string *.jpg"
 else
-	echo "$f might not exist or it is not a jpg file"
+	echo "$f does not equal the literal string *.jpg"
 fi
 
 echo "not really working as the pattern matching fails"

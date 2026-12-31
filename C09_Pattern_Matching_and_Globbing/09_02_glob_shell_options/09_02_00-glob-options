@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+path="$script_dir/empty"
+
+echo 'Default: an unmatched glob stays literal'
+printf '<%s>\n' "$path"/*
+(
+	shopt -s nullglob
+	files=("$path"/*)
+	printf 'nullglob: %d visible matches\n' "${#files[@]}"
+	shopt -s dotglob
+	files=("$path"/*)
+	printf 'dotglob: %d matches including hidden files\n' "${#files[@]}"
+	printf '<%s>\n' "${files[@]}"
+)
+(
+	shopt -s globstar nullglob
+	files=("$script_dir"/**/*)
+	printf 'globstar: recursive entries\n'
+	for file in "${files[@]}"; do
+		printf '<%s>\n' "$file"
+	done
+)

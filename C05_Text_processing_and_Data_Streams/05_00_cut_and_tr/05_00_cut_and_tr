@@ -1,1 +1,18 @@
-../05-readme.md
+#!/usr/bin/env bash
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+input=${1:-"$script_dir/../simple.csv"}
+if [[ ! -r $input ]]; then
+	echo "Cannot read input: $input" >&2
+	exit 1
+fi
+
+echo 'Select the first and third comma-separated fields'
+cut -d, -f1,3 "$input"
+echo 'Convert lowercase characters to uppercase'
+tr '[:lower:]' '[:upper:]' < "$input"
+echo 'Delete digits'
+tr -d '[:digit:]' < "$input"
+echo 'Squeeze repeated spaces'
+printf '%s\n' 'some random    string    with spaces' | tr -s ' '
+echo 'cut is not a CSV parser: quoted commas need a CSV-aware tool'

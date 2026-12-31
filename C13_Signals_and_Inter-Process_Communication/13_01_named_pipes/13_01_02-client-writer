@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 
-name=$1
+name=${1:?Supply a client name}
+pipe=${2:-new_pipe}
+if [[ ! -p $pipe ]]; then
+	echo "Not a FIFO: $pipe (create it with mkfifo first)" >&2
+	exit 1
+fi
 
 while true; do
 	sleep 3
-	echo "[client $name] hello" > new_pipe
+	printf '[client %s] hello\n' "$name" > "$pipe" || exit 1
 done

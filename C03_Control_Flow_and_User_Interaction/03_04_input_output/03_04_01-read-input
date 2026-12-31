@@ -5,9 +5,10 @@
 	# returns non-zero (error) when it hits EOF
 	# still assigns data to the variable even if it returns failure
 
-while read -r line; do
-	echo "we read line $line"
-done
+printf '%s\n' 'First loop: requires a trailing newline'
+while IFS= read -r line; do
+	printf 'we read line %s\n' "$line"
+done < <(printf '%s' 'hello')
 	# echo -n hello outputs no trailling newline 
 	# <read> "reads" hello
 	# it will immediately hit EOF
@@ -15,9 +16,10 @@ done
 	# while condition fails
 	# it will not print anything
 
-while read -r line || [[ -n $line ]]; do
-	echo "we read line $line"
-done
+printf '%s\n' 'Second loop: also handles the final line without a newline'
+while IFS= read -r line || [[ -n $line ]]; do
+	printf 'we read line %s\n' "$line"
+done < <(printf '%s' 'hello')
 	# read reads hello
 	# hits EOF , returns non-zero
 	# [[ -n $line ]] is true

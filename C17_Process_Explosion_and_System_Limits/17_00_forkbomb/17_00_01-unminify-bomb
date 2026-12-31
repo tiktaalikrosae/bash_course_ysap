@@ -1,18 +1,7 @@
 #!/usr/bin/env bash
 
-bomb() { 
-	local num=$1
-	local name=$2
-
-	echo "$num $name is running" >&2
-
-	if ((num == 2)); then
-		return 0
-	fi
-
-	((num++))
-
-	bomb "$num" left | bomb "$num" right & 
-}
-
-bomb 0 init
+echo 'Simulation only: a binary tree with depth 2 has 7 nodes'
+for node in root left right left/left left/right right/left right/right; do
+	printf 'node: %s\n' "$node"
+done
+echo 'No recursion, background jobs, or child processes are created.'

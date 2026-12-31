@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-if ! source ../../lib/greetings_00; then
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+if ! source "$script_dir/../../lib/greetings_00"; then
 	exit 1
 fi
 greet dave
