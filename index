@@ -1,0 +1,799 @@
+
+--------------------------------------------------------------------------------------------------------------------
+# How to use this index
+--------------------------------------------------------------------------------------------------------------------
+	Legend
+		(s) script, run it with: bash ./<script>   (from inside its lesson folder, unless noted)
+		(r) reference text, now lives in README.md (section named after the arrow)
+		(c) cheat sheet
+		(l) lesson script / notes
+		(f) practice or fixture file
+		(m) manual command to try in the terminal (help, man, type)
+	Root of the repository
+		README.md   - consolidated notes and reference for all chapters (replaces the lesson readmes)
+		index       - this file, the lesson-by-lesson map
+		my-notes.md - personal chapter-by-chapter notes (original, kept as written)
+		resources   - links to the course video, repository and website
+		useful_commands - commands I found interesting while following the course
+		lib/        - shared functions sourced by chapter 07 (greetings_00, greetings_01, greetings_01_parens)
+		files/      - shared practice files (foo, bar, baz) used by chapter 10
+		tests/      - regression checks: python3 -m unittest discover -s tests -v (needs Bash 5.3+)
+	Bash version
+		Most lessons run on Bash 4+, a few need 5.2 (patsub_replacement) or 5.3 (${ cmd; }, source -p)
+		macOS ships Bash 3.2, install a newer one and run: /opt/homebrew/bin/bash ./<script>
+	Intentional failures (do not "fix")
+		04_05_02-arithmetic-base, 06_00_01-syntax-error, 06_00_02-undefined (with -u),
+		11_00_01-printf-integers, 12_00_04-pattern-fail, 13_00_02/03 (exit codes 1 and 2)
+--------------------------------------------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 1 Shell Fundamentals and File Navigation
+--------------------------------------------------------------------------------------------------------------------
+## 01_00_introduction
+	### (r) README.md -> "Terminal, shell, and TTY"
+		#### the shell
+		#### the terminal
+		#### and the tty
+	### (r) README.md -> "Standard streams"
+		#### stdin
+		#### stdout
+		#### stderr
+		#### redirection order, 2>&1, pipes
+	### (f) lesson-2.txt, lesson-3.txt, newfile.txt, .file.txt (practice files, .file.txt is hidden)
+## 01_01_basic_file_manipulation
+	### (f) notes_ch01_se01 (placeholder, see README.md -> "Files, searching, and paging")
+## 01_03_searching_in_files
+	### (f) file.txt (practice file for grep)
+## 01_04_paging_files
+	### (f) builtins.txt (practice file for less)
+--------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 2 Core Tools Editors and Permissions
+--------------------------------------------------------------------------------------------------------------------
+## 02_00_man_pages
+## 02_01_programs_and_commands
+## 02_03_vim_crash_course
+## 02_04_file_permissions
+--------------------------------------------------------------------------------------------------------------------
+
+## 02_00_man_pages
+	### (r) README.md -> "Documentation and command lookup" 
+		#### definition
+		#### sections
+		#### navigation
+		#### searching 
+## 02_01_programs_and_commands
+	### (r) README.md -> "Documentation and command lookup" 
+		#### command definition
+		#### types of command
+		#### command lookup order
+		#### running programs
+		#### combinig commands
+		#### subshells
+## 02_03_vim_crash_course
+	### (c) 02_03_00-vim-cheat-sheet 
+	### (f) 03_file.txt (practice file for vim)
+	### (s) 02_03_01-script.sh
+		### variable usage
+		### command substitution
+## 02_04_file_permissions
+	### (r) README.md -> "Permissions" 
+	### (f) 04_somefile (practice file for chmod, it is a one line script)
+	### (s) 02_04_01-script
+		### variable usage
+		### command substitution
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 3 Control Flow and User Interaction
+--------------------------------------------------------------------------------------------------------------------
+## 03_00_introduction
+## 03_01_user_input
+## 03_02_conditionals
+## 03_03_for_loops
+## 03_04_input_output
+## 03_05_recap
+--------------------------------------------------------------------------------------------------------------------
+	
+	## 03_00_introduction
+		### (s) 03_00_00-hello 
+			#### basic bash script
+		### (s) 03_00_01-greet
+			#### basic variable usage
+		### (s) 03_00_02-loop
+			#### basic for loop bash
+		### (s) rename_files (maintenance helper that renames 00-* files, read it before running)
+	## 03_01_user_input
+		### (s) hello && foo
+			#### positional parameter $1 or read -p prompt
+			#### read -r, IFS= keeps whitespace and backslashes, fails cleanly on EOF
+		### (s) 01_bar
+			#### looping over "$@"
+		### (s) greater
+			#### functions: output (stdout) vs return code
+			#### appends greetings to file.txt (side effect)
+		### (f) 01_file.txt
+	## 03_02_conditionals
+		### (s) 03_02_00-conditionals
+			#### if conditional syntax
+			#### while conditional syntax
+			#### until conditional sytax
+		### (s) 03_02_01-conditionals
+			#### test arithmetic logic in condition
+			#### test file in condition
+		### (s) 03_02_02-conditionals
+			#### true / false commands in conditionals 
+		### (f) somefile.txt (file used to test the until/while loops)
+	## 03_03_for_loops
+		### (s) 03_03_00-for-loops
+			#### for loop basic syntax
+			#### for loop with brace expansion 
+			#### for loop - c/c++ style
+	## 03_04_input_output
+		### (s) 03_04_01-read-input
+			#### read input line by line
+			#### read input even if it hits EOF
+			#### both loops are fed the same text without a trailing newline, so the difference is visible
+		### (f) file.txt
+		### (r) README.md -> "Reading input without losing data"
+
+	## 03_05_recap
+		### (s) 03_05_00-recap  
+			#### basic function call
+			#### if statement
+			#### for loop
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 4 Advanced Bash Constructs
+--------------------------------------------------------------------------------------------------------------------
+## 04_00 case statements
+## 04_01 indexed arrays
+## 04_02 associative arrays
+## 04_03 ifs variable
+## 04_04 command substitution 
+## 04_05 arithmetic expression
+## 04_06 process substitution 
+## 04_07 chapter recap
+--------------------------------------------------------------------------------------------------------------------
+	## 04_00_case_statements
+		### (s) 04_00_00-case
+			#### basic case statement
+			#### engolfing foorloop 
+		### (s) 04_00_01-case
+			#### basic case statement
+		### (s) 04_00_02-simple
+			#### case statement match logic
+			#### match first and exit - default
+		### (s) 04_00_03-always-fallthrough
+			#### case statement with ;&
+			#### after the first match, will "match" everything following
+		### (s) 04_00_04-try-agaian
+			#### case statement with ;;&
+			#### after the first match, will search for next "match"
+	
+	## 04_01_indexed_arrays
+		### (s) 04_01_00-copy-array
+			#### indexed arrays in bash
+		### (s) 04_01_01-indexed-arrays
+			#### elements of an array as a string
+			#### elements of the array iterated
+			#### why quoting the array var expansion is important
+			#### explicit array declaration
+		### (s) 04_01_02-indexed-arrays-elements
+			#### syntax for copying an array into an array
+			#### quoted "${a[*]}" is one word, quoted "${a[@]}" keeps every element
+			#### unquoted expansion splits on spaces and globs (shown on purpose)
+			#### variable names cannot contain "-" (use a_array, not A-array)
+			
+	## 04_02_associative_arrays 
+		### (s) 04_02_00-associative-arrays
+			#### associative array declaration
+			#### indexing array
+			#### iterating over the array values
+			#### iterating over the array keys
+	
+	## 04_03_ifs_variable
+		### (s) 04_03_00-ifs_copy-array
+			#### using IFS
+			#### using IFS in a subshell
+	
+	## 04_04_command_substitusion
+		### (s) 04_04_00-mini_program
+			#### command substitution 
+				##### in a subshell
+				##### current shell / current scope
+				##### alternative with current scope (${ cmd; }, needs Bash 5.3+, the script checks the version)
+		### (s) 04_04_01-basic-command-substitution
+			#### command substitution using
+				##### single quotes 'command'
+				##### gravescratch marks `command`
+				##### dollar-parens 
+		### (r) README.md -> "Command substitution"
+			### command substitution definition 
+	
+	## 04_05_arithmetic_expression
+		### (s) 04_05_00-arithmetic-expression
+			#### arithmetic expansion
+			#### integer arithmetic using literals and variables
+			#### arithmetic command syntax
+			#### operators (pre-increment i++, compound assignment *=, bitwise shift << or >>)
+			#### ternary conditional operator (condition ? a : b)
+		### (s) 04_05_01-arithmetic-gotchas
+			#### zero = failure , non-zero = success
+			#### modulo arithmetic in conditionals
+			#### set -e and arithmetic pitfalls
+			#### i++ returns the old value (0 means failure), ++i avoids that for a zero counter
+			#### validates the number argument before using it in arithmetic
+		### (s) 04_05_02-arithmetic-base
+			#### leading zeros, base issues 
+			#### invalid octal errors
+			#### explicit base forcing
+	
+	## 04_06_process_substitution 
+		### (s) 04_06_00-process-substitution
+			#### command substitution and word spliting
+			#### quoted vs unquoted variable expansion
+			#### piping output into a process
+			#### process substitution syntax (< <(...))
+		### (s) 04_06_01-process-substitution-here-string
+			#### while read -r for line-safe loops
+			#### here string input (<<<)
+			#### whitespace safe iteration
+		### (s) 04_06_02-process-substitution-not-recommend
+			#### quoted vs unquoted variable expansion
+			#### why this syntax is NOT Recommended
+		### dictionary scripts (04_06_00, 01, 02) take an optional file argument, default /usr/share/dict/words
+		### (r) README.md -> "Process substitution and pipelines"
+			#### Word Splitting and Quoting in Bash
+	
+	## 04_07_chapter_recap
+		### (s) 04_07_00-cmds-and-math
+			#### simple command substitution
+			#### simple arithmetic expansion
+		#### (s) 04_07_01-chapter-recap
+			#### positional params and $@
+			#### arrays
+				##### ${#array[@]} - number of elements in array
+				##### ${array[*]} - join elements into single string using IFS
+			#### associative arrays
+				##### ${#array[@]} - number of keys in array
+			#### functions
+				##### local variables
+			#### command execution
+				##### "${item}" - executing command storred in a variable (limited to pwd, whoami, uname on purpose)
+			#### using shift command to remove first positional param
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 5 Text Processing and Data Streams
+--------------------------------------------------------------------------------------------------------------------
+## section 00 CUT and TR 
+## section 01 SED, AWK, & GREP
+## section 02 FIND 
+--------------------------------------------------------------------------------------------------------------------
+	
+	## 05_00 CUT and TR 
+		### (s) 05_00_cut_and_tr (runs on ../simple.csv, optional file argument)
+			#### cut -d, -f, tr classes, tr -d, tr -s
+			#### cut is not a CSV parser (see ../complex.csv)
+			#### (f) ../simple.csv, ../complex.csv (fixtures for chapter 05)
+			#### (r) README.md -> "Chapter 05"
+			#### (s) the index page 
+			#### (s) the MAN pages
+			#### basic use cases
+				##### use CUT to select FIELDS or COLUMNS
+					###### CUT is delimiter-based
+					###### TR is character-based
+				##### use TR to transform or delete characters
+
+
+	## 05_01 SED, AWK, & GREP
+		### (s) 05_01_sed_awk_and_grep (runs on ../simple.csv, optional file argument)
+			#### sed -n ranges, sed with another delimiter, awk -F, grep -F, sort | uniq -c, wc
+			#### (s) the notes for usage and gotchas
+	## 05_02 FIND 
+		### (s) 05_02_find_command (searches for *.csv, optional directory argument)
+			#### find -exec ;  vs  -exec +  vs  -print0 | xargs -0
+			#### (s) the notes for usage and gotchas
+	## (r) README.md -> "Chapter 05: Text processing and data streams"
+		### basic usage examples
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 6 Arguments, Pipelines and Execution Timing
+--------------------------------------------------------------------------------------------------------------------
+## 06.00 Bash Arguments 
+## 06.01 Pipe Status 
+## 06.02 Timing Commands 
+--------------------------------------------------------------------------------------------------------------------
+
+	## 06.00 Bash Arguments 
+		### (s) 06_00_00-simple-script
+			#### use "-x" to debug your scripts
+			#### modify PS4 to change the debug part of the script
+		### (s) 06_00_01-syntax-error
+			#### use "-n" flag for syntax (s)s
+		### (s) 06_00_02-undefined
+			#### use "-u" flag to (s) unset variables 
+		### (r) README.md -> "Chapter 06" (-- delimiter cheat sheet, bash -n/-x/-u)
+			#### -- Argument delimiter cheat sheet
+	## 06.01 Pipe Status 
+		### (r) README.md -> "Chapter 06" (PIPESTATUS, pipefail)
+	## 06.02 Timing Commands 
+		### (r) README.md -> "Chapter 06" (time: real, user, sys)
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 7 Code Organization and Execution Context
+--------------------------------------------------------------------------------------------------------------------
+## 07.00 SOURCING CODE 
+## 07.01 CURLIES VS PARENS
+## 07.02 RETURN VS OUTPUT
+## 07.03 CHAPTER RECAP
+--------------------------------------------------------------------------------------------------------------------
+
+	## 07.00 SOURCING CODE 
+		### (s) 07_00_00-say-bye && 07_00_01-say-hi 
+			#### sourcing files
+			#### external function calls
+		### (s) 07_00_02-say-hi-sourcing-logic && 07_00_03-say-hi-sourcing-parameter 
+			#### sourcing files using path (relative to ${BASH_SOURCE[0]}, so they work from any directory)
+			#### using sourcepath option (source -p, needs Bash 5.3+, the script checks the version)
+	
+	## 07.01 CURLIES VS PARENS
+		### (s) 07_01_00-curly-vs-parens
+			#### function call in a subshell 
+			#### function call in the current shell
+			#### ( greet dave ) in a subshell leaves the caller's variable unchanged
+			#### (f) the sourced libraries live in ../../lib/
+	
+	## 07.02 RETURN VS OUTPUT
+		### (s) 07_02_00-file-descriptor-redirects
+			#### command substitution captures file descriptor 1
+			#### how to capture file descriptor 2 as well
+		### (s) "index - command substitution" 
+			#### step by step explanation for 02_file-descriptor-redirects
+		### (s) 07_02_01-file-descriptor-redirects-examples
+			#### command substitution
+			#### redirections
+			#### function execution
+			#### file descriptors redirect  
+		### (s) 07_02_02-return-codes
+			#### exit codes - 8 bit integers
+		### (r) README.md -> "Output is not a return value"
+	
+	## 07.03 CHAPTER RECAP
+		## 07_03_00-simple && 07_03_01-better
+			#### declaring associative arrays
+			#### reading files line by line
+			#### populating associative arrays
+		
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 8 Parameter and Array Expansion
+--------------------------------------------------------------------------------------------------------------------
+## 08.00 Parameter expansion 
+## 08.01 Array expansion 
+--------------------------------------------------------------------------------------------------------------------
+
+## 08.00 Parameter expansion 
+	### (s) 08_00_00-intro-param-expansion
+		#### capitalizing 
+			##### the nth letter of a string
+			##### the whole string
+			##### specific letter of a string
+			##### first occurence of a letter
+			##### a pattern in a string
+		#### length of a string
+		#### uppercasing a string
+		#### lowercasing 
+			##### the string
+			##### the first char 
+			##### the nth char
+	### (s) 08_00_01-parameter-expansion
+		#### setting 
+			##### default value for variable
+			##### default error message where no param is provided
+			##### error message where no param is provided
+	### (s) 08_00_02-alternative-for-tr
+		#### replace
+			##### 1st occurence of a char
+			##### all occurences of a char
+			##### all occurences of a set of chars
+	### (s) 08_00_03-substrings
+		#### create substrings
+			##### starting at pos X
+			##### starting at pos X ending at pos Y
+			##### X to Y but going backwards
+	### (s) 08_00_04-char-by-char
+		#### self explanatory name
+	### (r) README.md -> "Trimming and slicing" (%, %%, #, ## cheat sheet)
+	### (r) README.md -> "Chapter 08" (patsub_replacement and & in replacements, Bash 5.2+)
+	
+## 08.01 Array expansion 
+	### Check 08_01_00-printf-intro
+		#### Using printf to
+			##### iterate over array elements
+			##### iterate starting at pos n
+			##### iterate starting at pos n until pos k
+			##### translating characters (tr alternative)
+			##### alternative to basename and dirname (${arr[@]%a}, ${arr[@]#a})
+			##### syntax is "${arr[@]:n}" and "${arr[@]:n:k}" (k is a count)
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 9 Pattern Matchind and Globbing
+--------------------------------------------------------------------------------------------------------------------
+## 09.00 Basic Globbing 
+## 09.01 Extended Globbing 
+## 09.02 Glob Shell Options
+--------------------------------------------------------------------------------------------------------------------
+
+## 09.00 Basic Globbing 
+	### (s) 09_00_00-basic-globbing
+		#### listing dir content 
+		#### listing dir content using printf
+		### (f) files/ (practice files)
+		### (s) rename_files (maintenance helper, read it before running)
+	### (r) README.md -> "Chapter 09" (basic patterns)
+		#### basic pattern expansion
+	
+## 09.01 Extended Globbing 
+	### (s) 09_01_00-extended-globbing
+		#### bash features
+			#### history expansion
+			#### extended globbing patern
+		#### extended globbing options
+			#### matching patterns 
+				##### negation, exclude pattern
+				##### zero or more repetitions  
+				##### once or more repetitions
+				##### exactly one pattern
+				##### alternative with glob wildcards
+	### (r) README.md -> "Chapter 09" and "History expansion"
+		#### history expansion
+		#### common usage
+
+## 09.02 Glob Shell Options
+	### (s) 09_02_00-glob-options
+		#### unmatched pattern stays literal by default
+		#### nullglob, dotglob, globstar
+		#### (f) empty/.hidden-file (hidden file used by the example)
+	### (r) README.md -> "Chapter 09" (shopt options table, extglob)
+		#### bash globbing options
+		#### extended globbing  
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 10 Brace Expansion and Sequence Generation
+--------------------------------------------------------------------------------------------------------------------
+## 10.00 Brace Expansion
+## 10.01 Braces and Globbing
+## 10.02 Numeric Brace Expansion
+--------------------------------------------------------------------------------------------------------------------
+
+## 10.00 Brace Expansion
+	### (s) 10_00_00-brace_expansion_intro
+		#### brace expansion
+			##### basic
+			##### using variables
+			##### using arrays
+			##### no space after the comma: {a,b} works, {a, b} does not
+			
+
+## 10.01 Braces and Globbing
+	### (s) 10_01_00-braces_and_globing
+		### brace expansion
+		### globbing and wildcards
+		### difference between brace expansion and wildcards
+		### (f) uses ../../files, an unmatched *.mov stays literal
+		### (s) make-files (maintenance helper, creates files two levels up, read before running)
+
+## 10.02 Numeric Brace Expansion
+	### (s) 10_02_00_num-brace-expansion
+		#### expand to a range
+		#### expand to range with step inc
+		#### c-style for loops 
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 11 Formatting Dates and Regular Expressions
+--------------------------------------------------------------------------------------------------------------------
+## 11.00 Understanding Printf 
+## 11.01 Date Fromatting 
+## 11.02 Regular Expressions
+## 11.03 Using mapfile 
+--------------------------------------------------------------------------------------------------------------------
+
+## 11.00 Printf 
+	### (s) 11_00_00-printf-string
+		#### basic usage
+		#### padding (left and right justified)
+		#### padding given as argument
+	#### (s) 11_00_01-printf-integers
+		#### basic usage
+		#### padding (left and right justified)
+		#### octal params ((s) notes for base forcing format)
+		#### hexadecimal params
+	#### (s) 11-00_02-printf-extra-params (note the dash after 11, that is the real filename)
+		#### expand
+			##### backslash escape sequiences %b
+			##### quoted argument, safe reuse %q
+			##### saving strings in variables
+## 11.01 Date Fromatting 
+	### (s) 11_01_00-date-formatting
+		#### date formatting 
+			##### using variable
+			##### using printf
+			##### (s) shell variables (notes)
+
+## 11.02 Regular Expressions 
+	### (s) 11_02_00-simple
+		#### basic regular expressions usage
+		#### BASH_REMATCH variable ((s) notes)
+	### (s) 11_02_01-fine
+		#### regular expressions with fork and exec
+	### (s) 11_02_02-good
+		#### regular expressions no fork, faster exec
+	### (s) 11_02_03-simple-with-comments
+		#### BASH_REMATCH[0] whole match, [1] first capture group
+	### (f) images/, 2022-*.jpg, want.txt (filenames with spaces used by 01_fine and 02_good)
+		### (f) family, fun, party, "-" (empty leftovers from the lesson's filename experiments, safe to ignore)
+
+## 11.03 Using mapfile 
+	### (s) 11_03_00-while-read 
+		#### alternative
+		#### read from file
+		#### populate array 
+		#### (f) data.txt, the while loop also keeps a last line without newline
+	### (s) 11_03_01-mapfile
+		#### basic usage mapfile
+	### (s) 11_03_02-mapfile-trim
+		#### mapfile without trailing newline
+	### (s) 11_03_03-mapfile-trim-and-limit
+		#### remove trailing newlines
+		#### copy at most "n" lines
+	### (s) 11_03_04-mapfile-with-callback
+		#### with callback function  
+		#### with cuantum , lines read between calls
+		
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 12 Condition Testing and String Evaluation
+--------------------------------------------------------------------------------------------------------------------
+## 12.00 Brackets vs Test 
+## 12.01 Special Strings
+--------------------------------------------------------------------------------------------------------------------
+
+## 12.00 Brackets vs Test
+	### (s) 12_00_00-simple-test
+		#### basic test usage
+	### (s) 12_00_01-simple-[
+		#### basic '[' usage
+	### (s) 12_00_02-simple-[[
+		#### basic '[[' (test) usage
+	### (s) 12_00_03-patterns
+		#### basic '[[' usage
+		#### patterns matching
+	### (s) 12_00_04-pattern-fail (intentional: '[' does not do glob matching)
+		#### '[' usage gotchas
+		#### failing patterns matching
+	### (s) 12_00_05-disable-pattern
+		#### '[[' usage 
+		#### disable patterns matching syntax
+	### (s) 12_00_06-numbers
+		#### '[[' usage
+		#### number comparisson gotchas
+	### (s) 12_00_07-numbers-fix-1
+		#### '[[' correct integers syntax
+		#### number comparisson gotchas
+	### (s) 12_00_08-numbers-fix-2
+		#### '((' usage 
+		#### integers usage correct syntax
+	### (m) help '[['
+	### (m) help '['
+	### (m) type -a '['
+	### (f) foo.jpg, test.jpg (empty fixtures; two *.jpg files are why unquoted [ $f == *.jpg ] fails in 12_00_04)
+
+## 12.01 Special Strings 
+	### (s) 12_01_00-special-strings-syntax
+		#### using '...'
+		#### using '...' no expansion
+		#### using "..." will expand
+		#### using -e flag
+		#### alternative syntax for -e
+	### (s) 12_01_01-special-strings-examples
+		#### using special characters
+			##### \n - newline
+			##### \b - backspace 
+			##### \v - vertical newline
+		#### why special characters are useful
+		
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 13 Singnals and Inter-Process Communication
+--------------------------------------------------------------------------------------------------------------------
+## 13.00 Trap Signals
+## 13.01 Named Pipes 
+--------------------------------------------------------------------------------------------------------------------
+
+## 13.00 Trap Signals
+	### (s) 13_00_00-simple-exit
+		#### trapping the exit signal (bash pseudo-signal)
+	### (s) 13_00_01-trap-sigint-example
+		#### trapping sigint (ctrl + c)
+		#### how to kill the process 
+	### (s) 13_00_02-trap-exit
+		#### trapping exit pseudo signal
+		#### with exit code
+	### (s) 13_00_03-exit-override
+		#### trapping exit pseudo signal
+		#### with exit code override
+	### (s) 13_00_04-trap-debug
+		#### execute debug message
+		#### before every command
+		#### BASH_COMMAND shell variable
+	### (s) 13_00_05-trap-info
+		#### trapping SIGINFO
+		#### check brief status (ctrl + t)
+ 
+## 13.01 Named Pipes 
+	### (s) 13_01_00-basic-reader
+		#### creating named pipelines
+		#### needs a FIFO first: mkfifo new_pipe (readers/writers take the pipe path as an argument)
+		#### read && write to a named pipe 	
+	### (s) 13_01_01-forever-read
+		#### opening a continuos process 
+		#### writing to the opened pipe
+	### (s) 13_01_02-client-writer
+		#### connect this to "forever-read"
+		#### writing to the pipe
+	### (s) 13_01_03-all-in-one
+		#### using exec
+		#### using file descriptors
+		#### bi-directional access to script
+		#### private FIFO in a temp dir, 3 finite clients, read timeout, cleans up after itself
+	### (s) 13_01_04-pipes-in-subshells
+		#### shell vs subshell usage
+	### (r) README.md -> "FIFOs and descriptors" (includes the fd diagram)
+		#### visual flow for 13_01_03-all-in-one
+		
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 14 Terminal Control and TTY Awarness
+--------------------------------------------------------------------------------------------------------------------
+## 14.00 Color Output 
+## 14.01 Cursor Commands 
+## 14.02 Is a TTY
+--------------------------------------------------------------------------------------------------------------------
+
+## 14.00 Color Output
+	### (r) README.md -> "Chapter 14" (ANSI sequences, tput cheat sheet, resources)
+		#### ANSI Escape Sequences
+			##### Definition
+			##### Syntax
+			##### Examples
+			##### Using Variables - ANSI-C quoting
+			##### Resources
+	### (s) 14_00_01-course-follow-through
+		#### ascii code example
+		#### printing unprintable sequence
+		#### escape sequence example
+		#### bold string
+		#### colour foreground
+		#### ANSI-C quoting
+		#### color background
+		#### 256 color mode example
+	### (s) 14_00_00-256-colors
+		#### 256 colors mode syntax
+	### (s) 14_00_02-tput-command
+		#### tput command syntax
+		#### setting backgroung colour with tput
+		#### tput sgr0 resets the attributes
+	### (s) to_be_indexed (scratch commands from the lesson: base conversion, %b, bold/colour)
+
+## 14.01 Cursor Commands 
+	### (r) README.md -> "Chapter 14" (tput capabilities, terminfo)
+		#### tput 
+			##### what is
+			##### syntax
+			##### examples
+		#### terminal capabilities	
+			##### definition
+			##### examples
+			##### common capabilities
+	### (s) 14_01_00-to-be-indexed
+		#### how clear works (tput clear vs raw escape sequences)
+	### (s) 14_01_01-move-cursor && 14_01_02-move-cursor-p2
+		#### ansi escape sequence example
+		#### basic cursor movements
+
+
+## 14.02 Is a TTY
+	### (r) README.md -> "Detect the descriptor you actually use" (TTY, ssh, docker, sudo)
+		#### TTY
+			##### definition
+			##### behaviour
+			##### ssh, docker and sudo
+	### (s) 14_02_00-check-terminal
+		#### check if TTY with tput
+	### (s) 14_02_01-check-terminal-alternative
+		#### check if TTY with ANSI escape codes
+	### (s) 14_02_00-check-terminal-with-colours
+		#### colour only when stdout is a TTY, reset afterwards
+		#### compare: ./script   vs   ./script | cat
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 15 Shell Prompt and Interactive Customization
+--------------------------------------------------------------------------------------------------------------------
+## 15.00 PS1 Variable 
+## 15.01 Customizing Bash
+## 15.02 Readline Shortcuts 
+--------------------------------------------------------------------------------------------------------------------
+
+## 15.00 PS1 Variable 
+	### (r) README.md -> "Prompt and startup files"
+		### setup environment
+			#### LSCOLORS
+			#### shell options
+			#### aliases
+	### (r) README.md -> "History expansion" and "Prompt and startup files"
+		### Bash History Expansion
+		### PS1 Variable
+			#### Definition
+			#### Default Values
+			#### Color Codes Wrappers
+	
+	
+## 15.01 Customizing Bash
+	### (r) README.md -> "Prompt and startup files" (command ls or \ls)
+		#### using command OR \
+			##### avoiding aliases
+
+## 15.02 Readline Shortcuts 
+	### (r) README.md -> "Readline shortcuts"
+		#### basic readline command shortcuts
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 16 Common Pitfalls and Edge Cases
+--------------------------------------------------------------------------------------------------------------------
+## 16.00 Pitfall: ls 
+## 16.01 Aliases with Arguments
+## 16.02 Pitfall string length
+--------------------------------------------------------------------------------------------------------------------
+
+## 16.00 Pitfall: ls 
+	## 16_00_00-bad
+		### creating a list of files using ls or find, wrong as:
+			#### whitespaces in filename 
+			#### glob characters in the filename 
+	## 16_00_01-good
+		### the right way of iterating over files 
+		### (f) files/ (includes a file with spaces in its name), uses nullglob
+		### (f) bad, good, f, g, "f<newline>g" (empty leftovers from the lesson's filename experiments, safe to ignore)
+
+## 16.01 Aliases with Arguments
+	## 16_01_00-aliases-gotchas
+		### no arguments in aliases
+		### you need a function 
+## 16.02 Pitfall string length
+	## (r) README.md -> "Chapter 16" (${#s} vs wc -c, 20 vs 21)
+		### wc vs ${#string}
+		### both count escape codes
+	## (s) 16_02_00-string-length
+		### string length pitfall example	
+
+
+--------------------------------------------------------------------------------------------------------------------
+# Chapter 17 Process Explosion and System Limits
+--------------------------------------------------------------------------------------------------------------------
+## 17.00 Fork Bomb
+--------------------------------------------------------------------------------------------------------------------
+
+
+## 17.00 Fork Bomb
+	### (s) 17_00_00-step-bomb (now only prints an explanation, it no longer runs the bomb)
+		#### the one-line bomb :(){ :|:& };: is explained in README.md -> "Chapter 17", never run it
+		#### infinite recursive loop
+	### (s) 17_00_01-unminify-bomb
+		#### finite recursive loop
+		#### now a plain finite simulation: prints the 7-node tree, no recursion, no child processes
+		#### test in 3 steps & 7 iterations
+	### (r) README.md -> "Chapter 17" (risk, finite tree, ulimit)
+		#### how the recursive bomb works
+		#### how to add a safe kill switch
+		#### iteration tree 

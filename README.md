@@ -4,8 +4,11 @@ Personal exercises and notes following @yousuckatprogramming's
 [Complete Bash Scripting Course](https://course.ysap.sh/).
 This is a learning companion, not the official course repository.
 
-This README is the **course index and consolidated reference**. It replaces the
-scattered lesson READMEs, personal notes, and old partial index. Chapter and lesson
+This README consolidates the former lesson READMEs and notes into one reference.
+The separate [index](./index) file stays as the lesson-by-lesson map of the repository
+(which script demonstrates what), alongside [my-notes.md](./my-notes.md),
+[useful_commands](./useful_commands) and [resources](./resources). Where the index says `(r) README.md -> "Section"`,
+the explanation lives in that section here. Chapter and lesson
 numbers follow the existing folders; gaps in numbering are not missing links.
 Scripts usually have no extension. Text, CSV, and image files are practice fixtures.
 
@@ -78,7 +81,10 @@ helpers, not required course exercises; inspect them before use.
 | Terminal examples | Can emit colors, move the cursor, clear the screen, or ring the bell. |
 | Chapter 17 | Safe explanation and finite tree simulation only; no fork bomb is executed. |
 
-## Course index
+## Chapter overview
+
+Find a specific script in the [index](./index); the table below links to the
+reference section for each chapter.
 
 | Chapter | Topics |
 | --- | --- |
@@ -785,6 +791,26 @@ Read/write FIFO opening works on Linux/macOS but is not portable to every OS.
 | `exec {fd}>&-` | Close the descriptor |
 
 Without a command, `exec` changes descriptors in the current shell.
+
+Opening a FIFO read/write with `exec {fd}<>pipe` (as the all-in-one script does):
+
+```text
+        +---------------------+
+        |   Your Bash Script  |
+stdin --| fd 0                |
+stdout -| fd 1                |
+stderr -| fd 2                |
+        |                     |
+        | fd 10 (read+write)  |-------+
+        +---------------------+       |
+                                      v
+                                +-----------+
+                                |   FIFO    |
+                                |  "pipe"   |
+                                +-----------+
+```
+
+Bash picks the actual descriptor number (10 or higher) when you use `{fd}`.
 
 ## Chapter 14: Terminal control and TTY awareness
 
